@@ -1,0 +1,133 @@
+:root {
+    --bgcolor: #7ccdf3;
+    --primcolor: white;
+    --seccolor: black;
+    
+}
+
+@font-face {
+    src: url(resources/Quicksand-VariableFont_wght.ttf);
+    font-family: sans-serif;
+}
+
+@keyframes textbox {
+    0% {width: 10%; opacity: 0%}
+    50% {width: 60%;}
+    75% {width: 90%; opacity: 50%}
+    100% {width: 100%; opacity: 100%}
+}
+@keyframes navtext {
+    0% {color: white;}
+    100% {color: #62f5d3;}
+}
+
+body {
+    background-color: white;
+    margin: 0;
+    font-family: sans-serif;
+    font-weight: 200;
+    height: 100vh;
+}
+
+main {
+    margin: auto;
+    background-color: var(--bgcolor);
+    background-image: linear-gradient(#dcebf2 , var(--bgcolor) );
+    margin-top: 0px;
+    padding-top: 30px;
+    width: 83vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: calc(100% - 80px);
+    border-style: double;
+    border-width: 8px;
+    border-top: 0px;
+    border-bottom: 0px;
+    overflow: hidden;
+}
+
+nav {
+    display: flex;
+    width: 100vw;
+    height: 50px;
+    background-color: var(--seccolor);
+    justify-content: center;
+}
+
+.navbut {
+    aspect-ratio: 8/2;
+    border-width: 0px;
+    height: inherit;
+    background-color: var(--seccolor);
+    color: var(--primcolor);
+    font-size: large;
+    font-weight: 700;
+}
+.navbut:hover {
+    animation: navtext 0.7s 1;
+    animation-fill-mode: both;
+}
+
+#photo {
+    height: 350px;
+    width: 350px;
+    min-height: 350px;
+    border-radius: 175px;
+    background-image: radial-gradient(black, var(--bgcolor));
+}
+
+img {
+    position: relative;
+    left: 0px;
+    top: 25px;
+    height: 300px;
+    width: 300px;
+    border-radius: 150px;
+}
+
+h1 {
+    width: 500px;
+}
+
+.text {
+    background-color: transparent;
+    margin: 50px;
+    margin-top: 80px;
+    display: flex;
+    justify-content: space-evenly;
+    width: 100%;
+    min-height: 25%;
+}
+
+.insidetext {
+    padding: 20px;
+    aspect-ratio: auto;
+    font-size: large;
+    overflow: hidden;
+    
+}
+
+.aboutme {
+    display: flex;
+    background-color: cornsilk;
+    border-radius: 15px;
+    width: 45%;
+    justify-content: center;
+    align-items: center;
+    border-color: black;
+    border-style: solid;
+    border-width: 2px;
+}
+
+.textgroup {
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    border-radius: 20px;
+    width: 50%;
+    height: 50%;
+    font-size: 2em;
+    font-weight: 540;
+    background-color: cornflowerblue;
+    overflow: hidden;
+}
