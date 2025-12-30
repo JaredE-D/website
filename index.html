@@ -13,55 +13,61 @@
 <a class="brand" href="/"> <img src="/favicon.svg" alt="logo" class="logo"> <span>Jared Eng-Denbaars</span></a>
 <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">☰</button>
 <nav id="siteNav" class="site-nav" data-collapsed>
-<a href="/">Home</a>
-<a href="/History.html">History</a>
+<a href="/" class="active">Home</a>
+<a href="/pages/History.html">History</a>
+<a href="/pages/misc.html">Hobbies</a>
 <div class="dropdown">
 <button class="dropbtn" aria-haspopup="true" aria-expanded="false">Projects ▾</button>
 <div class="dropdown-content" role="menu">
 <!-- Replace with your projects -->
-<a href="/projects.html#proj-1" role="menuitem">Project </a>
-<a href="/projects.html#proj-2" role="menuitem">Project Two</a>
-<a href="/projects.html#proj-3" role="menuitem">Project Three</a>
+<a href="/pages/projects.html#proj-1" role="menuitem">Project </a>
+<a href="/pages/projects.html#proj-2" role="menuitem">Project Two</a>
+<a href="/pages/projects.html#proj-3" role="menuitem">Project Three</a>
 </div>
 </div>
 </nav>
 </header>
 
+<div class="container hero-layout">
+    <div>
+        <main>
+        <section class="hero">
+        <h1 >Hi, I’m <span class="accent">Jared</span>.</h1>
+        <p class="lead">
+        I enjoy constantly learning, understanding things and building.
+        </p>
+        <div class="hero-actions">
+        <a class="btn ghost" href="/pages/History.html">View History</a>
+        <a class="btn ghost" href="/pages/misc.html">Miscellaneous</a>
+        <a class="btn ghost" href="/pages/projects.html">See Projects</a>
+        </div>
+        </section>
 
-<main class="container">
-<section class="hero">
-<h1>Hi, I’m <span class="accent">Jared Eng-Denbaars</span>.</h1>
-<p class="lead">
-I enjoy constantly learning, physics and 
+
+        <section class="about grid">
+        <div>
+        <h2>About Me</h2>
+        <p>
+        I am a physics educated tinkerer with a 2D materials and tabletop optics background. 
+        My research experience is primarily in materials science from THz spectroscopy of 2D materials, with some photonics and THz electronics.
+        </p>
+        <p>
+        Some of my hobbies are playing guitar, calisthenics or exploring NYC's food.
+        </p>
+        Interests: photonics and quantum computing.
+        </p>
+        </div>
+        </section>
+        </main>
 
 
-</p>
-<div class="hero-actions">
-<a class="btn" href="/History.html">View History</a>
-<a class="btn ghost" href="/projects.html">See Projects</a>
+    </div>
+
+    <img class="hero-image" src="assets/placeholder.png" alt="Jared Eng-Denbaars portrait">
 </div>
-</section>
-
-
-<section class="about grid">
-<div>
-<h2>About Me</h2>
-<p>
-I’m a physics-minded builder with a 2D materials and tabletop optics background.
-</p>
-
-<p>
-Interests: quantum devices, photonics and quantum computing.
-</p>
-</div>
-</section>
-</main>
-
 
 <footer class="site-footer">
 <ul class="footer-links">
-<li><a href="/History.html">History</a></li>
-<li><a href="/projects.html">Projects</a></li>
 <li><a href="mailto:je2755@columbia.edu">Email</a></li>
 <li><a href="https://github.com/JaredE-D" target="_blank" rel="noopener">GitHub</a></li>
 <li><a href="https://www.linkedin.com/in/Jengdenbaars" target="_blank" rel="noopener">LinkedIn</a></li>
