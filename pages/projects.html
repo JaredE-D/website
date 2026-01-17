@@ -12,109 +12,138 @@
 <header class="site-header">
 <a class="brand" href="/"> <img src="/favicon.svg" alt="logo" class="logo"> <span>Jared Eng-Denbaars</span></a>
 <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">☰</button>
-<nav id="siteNav" class="site-nav" data-collapsed>
+<nav id="siteNav" class="site-nav" data-collapsed="true">
 <a href="/">Home</a>
 <a href="/pages/History.html">History</a>
-<a href="/pages/misc.html">Hobbies</a>
-<div class="dropdown">
-<button class="dropbtn" aria-haspopup="true" aria-expanded="false">Projects ▾</button>
-<div class="dropdown-content" role="menu">
-<!-- Replace with your projects -->
-<a href="/pages/projects.html#proj-1" role="menuitem">Project </a>
-<a href="/pages/projects.html#proj-2" role="menuitem">Project Two</a>
-<a href="/pages/projects.html#proj-3" role="menuitem">Project Three</a>
-</div>
-</div>
+<a href="/pages/projects.html" class="active">Projects</a>
 </nav>
 </header>
 
 <main class="container">
-<h1>Projects</h1>
+<h1 style="text-align:left">Projects</h1>
 
-<section class="projects-list">
-<article id="proj-1" class="project card" data-expandable>
-<div class="project-main">
-<div class="project-content">
+<section class="projects-grid">
+<article id="proj-1" class="project-box card" data-expandable>
+<div class="project-preview">
 <header class="project-head">
 <h2>THz Spectroscopy Setup</h2>
 <div class="meta">
-<span>Role: Developer</span>
-<span>Stack: Python, Web</span>
-<a class="btn small" href="https://github.com/yourusername/project-one" target="_blank" rel="noopener">Repo</a>
-<a class="btn small ghost" href="#" target="_blank" rel="noopener">Live</a>
+<span>Research Assistant</span>
+<span>Python, LabVIEW</span>
 </div>
 </header>
-<p>One‑paragraph overview of the project, what problem it solves, and your contribution.</p>
-<ul class="bullets">
-<li>Key result or metric.</li>
-<li>Interesting technical challenge and how you solved it.</li>
-<li>What you'd improve next.</li>
-</ul>
+<p class="project-summary">
+  Designed and implemented a high-stability terahertz spectroscopy system for 2D materials 
+  characterization.
+</p>
 <button class="expand-btn" aria-expanded="false" aria-label="Expand project details">
 <span class="expand-text">Read More</span>
 <span class="expand-icon">▼</span>
 </button>
 </div>
-<div class="project-image">
-<!-- Add your key figure or graph image here -->
-<!-- <img src="/assets/placeholder.png" alt="THz Spectroscopy key figure" loading="lazy"> -->
-</div>
-</div>
 <div class="project-expanded">
 <div class="expanded-content">
 <div class="expanded-text">
-<h3>Detailed Overview</h3>
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-<p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
-<p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.</p>
-<h3>Technical Details</h3>
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+<h3>Project Overview</h3>
+<p>
+  Designed and implemented a high-stability terahertz spectroscopy system for 2D materials 
+  characterization, working collaboratively with a postdoctoral mentor. The project involved 
+  end-to-end development from optical design and component procurement to measurement automation 
+  and sample alignment.
+</p>
+<ul class="bullets">
+  <li>Designed and aligned an expensive high-stability optical setup requiring precise component 
+    positioning and thermal management.</li>
+  <li>Developed measurement scripts and interfaces to automate laboratory equipment control and 
+    data acquisition.</li>
+  <li>Created comprehensive Bill of Materials (BOM) with Thorlabs and managed procurement of 
+    specialized optical components.</li>
+</ul>
+<h3>Technical Implementation</h3>
+<p>
+  This project involved building a complete terahertz spectroscopy system from the ground up 
+  to enable precise characterization of 2D materials. Working as part of a research team with 
+  a postdoctoral mentor, I took responsibility for the optical design, system integration, and 
+  automation of the measurement workflow.
+</p>
+<p>
+  The setup required careful consideration of stability, as THz measurements are sensitive to 
+  environmental vibrations and thermal fluctuations. I designed the optical layout to minimize 
+  path length variations and implemented mechanical isolation strategies to maintain measurement 
+  consistency over extended acquisition periods.
+</p>
+<p>
+  To automate the measurement process, I developed Python scripts that interfaced with laboratory 
+  equipment including translation stages, lock-in amplifiers, and data acquisition systems. These 
+  scripts enabled automated scanning protocols, real-time data visualization, and systematic data 
+  organization.
+</p>
 </div>
 <div class="expanded-images">
-<img src="/assets/placeholder.png" alt="THz Spectroscopy detailed figure 1" loading="lazy">
-<img src="/assets/placeholder.png" alt="THz Spectroscopy detailed figure 2" loading="lazy">
+<img src="/assets/labalign.jpg" alt="THz spectroscopy optical setup, alignment with green laser depicted here" loading="lazy">
+<img src="/assets/probe.jpg" alt="THz cryogenic probe" loading="lazy">
 </div>
 </div>
 </div>
 </article>
 
-<article id="proj-2" class="project card" data-expandable>
-<div class="project-main">
-<div class="project-content">
+<article id="proj-2" class="project-box card" data-expandable>
+<div class="project-preview">
 <header class="project-head">
-<h2>Microring simulation, Q-factor optimization (1550 nm)</h2>
+<h2>Microring Q-factor Optimization</h2>
 <div class="meta">
-<span>Role: Lead</span>
-<span>Stack: C++, Optics</span>
+<span>Lead</span>
+<span>Python, PyMEEP</span>
 </div>
 </header>
-<p>Summary and highlights.</p>
-<ul class="bullets">
-<li>Achievement/metric.</li>
-<li>Notable design choice.</li>
-</ul>
+<p class="project-summary">
+  Optimized microring resonator designs for 1550 nm operation using FDTD simulations and 
+  Bayesian optimization.
+</p>
 <button class="expand-btn" aria-expanded="false" aria-label="Expand project details">
 <span class="expand-text">Read More</span>
 <span class="expand-icon">▼</span>
 </button>
 </div>
-<div class="project-image">
-<!-- Add your key figure or graph image here -->
-<!-- <img src="/assets/placeholder.png" alt="Microring simulation results" loading="lazy"> -->
-</div>
-</div>
 <div class="project-expanded">
 <div class="expanded-content">
 <div class="expanded-text">
-<h3>Detailed Overview</h3>
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-<p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+<h3>Project Overview</h3>
+<p>
+  Optimized microring resonator designs for 1550 nm operation using finite-difference 
+  time-domain (FDTD) simulations. Implemented Bayesian optimization to efficiently explore 
+  the design parameter space and maximize Q-factor while meeting fabrication constraints.
+</p>
+<ul class="bullets">
+  <li>Leveraged PyMEEP libraries for accurate electromagnetic simulations of microring resonator 
+    structures.</li>
+  <li>Implemented Bayesian optimization algorithms to systematically explore design parameters and 
+    identify optimal configurations.</li>
+  <li>Developed automated plotting and visualization tools to analyze optimization results and 
+    Q-factor trends.</li>
+</ul>
 <h3>Methodology</h3>
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+<p>
+  This project focused on optimizing microring resonator designs for operation at 1550 nm, a 
+  critical wavelength for telecommunications and photonic applications. The goal was to maximize 
+  the quality factor (Q-factor) of the resonator, which directly impacts device performance in 
+  applications such as optical filters, modulators, and sensors.
+</p>
+<p>
+  The simulation framework was built using PyMEEP, a Python interface to the MEEP (MIT 
+  Electromagnetic Equation Propagation) FDTD solver. PyMEEP enabled accurate modeling of 
+  electromagnetic wave propagation through the microring structure, accounting for material 
+  dispersion, boundary conditions, and coupling effects.
+</p>
+<p>
+  Bayesian optimization was implemented to guide the search through the parameter space. This 
+  approach uses a probabilistic model to predict promising regions based on previous simulation 
+  results, allowing for more efficient exploration compared to random or grid-based searches.
+</p>
 </div>
 <div class="expanded-images">
-<img src="/assets/placeholder.png" alt="Microring simulation detailed results" loading="lazy">
-<img src="/assets/placeholder.png" alt="Q-factor optimization plot" loading="lazy">
+<img src="/assets/ringsim.gif" alt="Microring resonator Q-factor optimization results" loading="lazy">
+<img src="/assets/placeholder.png" alt="Bayesian optimization convergence plot" loading="lazy">
 </div>
 </div>
 </div>

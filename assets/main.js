@@ -36,11 +36,63 @@ document.addEventListener('DOMContentLoaded', function() {
   const navToggle = document.getElementById('navToggle');
   const siteNav = document.getElementById('siteNav');
   
+  // Function to close mobile navigation
+  function closeMobileNav() {
+    if (navToggle && siteNav) {
+      navToggle.setAttribute('aria-expanded', 'false');
+      siteNav.classList.remove('nav-open');
+      siteNav.setAttribute('data-collapsed', 'true');
+    }
+  }
+  
+  // Ensure menu is closed on page load
   if (navToggle && siteNav) {
+    closeMobileNav();
+    
     navToggle.addEventListener('click', function() {
       const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', !isExpanded);
+      const newState = !isExpanded;
+      navToggle.setAttribute('aria-expanded', newState);
       siteNav.classList.toggle('nav-open');
+      siteNav.setAttribute('data-collapsed', !newState);
+    });
+    
+    // Close navigation when any nav link is clicked (for mobile)
+    const navLinks = siteNav.querySelectorAll('a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function() {
+        if (window.innerWidth <= 768) {
+          closeMobileNav();
+        }
+      });
+    });
+    
+    // Mobile dropdown handling
+    const dropdown = document.querySelector('.dropdown');
+    const dropbtn = document.querySelector('.dropbtn');
+    if (dropdown && dropbtn && window.innerWidth <= 768) {
+      dropbtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const isExpanded = dropbtn.getAttribute('aria-expanded') === 'true';
+        dropbtn.setAttribute('aria-expanded', !isExpanded);
+        dropdown.setAttribute('aria-expanded', !isExpanded);
+      });
+    }
+    
+    // Close navigation when clicking outside on mobile
+    document.addEventListener('click', function(e) {
+      if (window.innerWidth <= 768) {
+        if (!siteNav.contains(e.target) && !navToggle.contains(e.target)) {
+          closeMobileNav();
+        }
+      }
+    });
+    
+    // Close navigation when window is resized to desktop
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 768) {
+        closeMobileNav();
+      }
     });
   }
 });
