@@ -16,6 +16,7 @@
 <a href="../index.html">Home</a>
 <a href="History.html">History</a>
 <a href="projects.html" class="active">Projects</a>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </nav>
 </header>
 
@@ -29,7 +30,7 @@
 <h2>THz Spectroscopy Setup</h2>
 <div class="meta">
 <span>Research Assistant</span>
-<span>Python, LabVIEW, Machining</span>
+<span>Optics, Python, LabVIEW, HFSS, Machining</span>
 </div>
 </header>
 <p class="project-summary">
@@ -49,7 +50,7 @@
   Designed and implemented a high-stability terahertz spectroscopy system for 2D materials 
   characterization, working collaboratively with a postdoctoral mentor. The project involved 
   end-to-end development from optical design and component procurement to measurement automation 
-  and sample alignment.
+  and sample alignment. Majority of this work resulted in an oral presentation at March Meeting. <a href="https://archive.aps.org/smt/2025/mar-n44/6/"> Abstract </a>
 </p>
 <ul class="bullets">
   <li>Designed and aligned an expensive high-stability optical setup requiring precise component 
@@ -92,13 +93,15 @@
 <header class="project-head">
 <h2>Microring Q-factor Optimization</h2>
 <div class="meta">
-<span>Solo</span>
+<span>Project</span>
 <span>PyMEEP, SKOpt</span>
 </div>
 </header>
+
+<a class="btn small" href="https://github.com/JaredE-D/photsims" target="_blank" rel="noopener">Repo</a>
 <p class="project-summary">
   Optimized microring resonator designs for 1550 nm operation using FDTD simulations and 
-  Bayesian optimization.
+  Bayesian optimization. Quality factor values \(\approx 10^6 - 10^7 \)
 </p>
 <button class="expand-btn" aria-expanded="false" aria-label="Expand project details">
 <span class="expand-text">Read More</span>
@@ -112,7 +115,7 @@
 <p>
   Optimized microring resonator designs for 1550 nm operation using finite-difference 
   time-domain (FDTD) simulations. Implemented Bayesian optimization to efficiently explore 
-  the design parameter space and maximize Q-factor while meeting fabrication constraints.
+  the design parameter space and maximize Q-factor while meeting fabrication constraints. Achieved Q values around \(10^6 \sim 10^7\)
 </p>
 <ul class="bullets">
   <li>Leveraged PyMEEP libraries for accurate electromagnetic simulations of microring resonator 
@@ -138,16 +141,63 @@
 <p>
   Bayesian optimization was implemented to guide the search through the parameter space. This 
   approach uses a probabilistic model to predict promising regions based on previous simulation 
-  results, allowing for more efficient exploration compared to random or grid-based searches.
+  results, allowing for more efficient exploration compared to random or grid-based searches. Although intuition is harder to gain. Simulations were performed on a laptop.
 </p>
 </div>
 <div class="expanded-images">
 <img src="../assets/ringsim.gif" alt="Microring resonator Q-factor optimization results" loading="lazy">
-<!-- <img src="/assets/placeholder.png" alt="Bayesian optimization convergence plot" loading="lazy"> -->
 </div>
 </div>
 </div>
 </article>
+
+<!-- 
+NOT FINISHED YET, adding in next push
+<article id="proj-3" class="project-box card" data-expandable>
+<div class="project-preview">
+<header class="project-head">
+<h2>MMI Inverse Design</h2>
+<div class="meta">
+<span>Project</span>
+<span>PyMeep, Nonlinear-Optimization, Topology Optimization, Inverse Design</span>
+</div>
+</header>
+<p class="project-summary">
+  Designed multiple MMIs with varying splitting ratios using topology optimization. Transmission nearing 97% - 93% for 1550nm.
+</p>
+<button class="expand-btn" aria-expanded="false" aria-label="Expand project details">
+<span class="expand-text">Read More</span>
+<span class="expand-icon">▼</span>
+</button>
+</div>
+<div class="project-expanded">
+<div class="expanded-content">
+<div class="expanded-text">
+<h3>Project Overview</h3>
+<p>
+  This project used topology optimization to perform inverse design in photonics of Multi-mode interferometers to 
+  to achieve different splitting ratios in a small 2.5 \(\mu m\) box. 
+</p>
+<ul class="bullets">
+  <li>Used PyMeep and adjoint simulation to perform gradient calculation for large numbers of parameters</li>
+  <li>Used MPI to spread processing among multiple cores to speed up FDTD simulations</li>
+</ul>
+<h3>Technical Implementation</h3>
+<p>
+  This project I implemented topology optimization in python to perform inverse design in photonics of Multi-mode interferometers. 
+  Using NLOpt and the Method of Moving Averages algorithm, optimization was performed over the course of multiple days for different designs.
+</p>
+
+</div>
+<div class="expanded-images">
+<img src="../assets/labalign.jpg" alt="THz spectroscopy optical setup, alignment with green laser depicted here" loading="lazy">
+</div>
+</div>
+</div>
+</article> -->
+
+
+<!-- add more projects above here (PROJECT END)-->
 </section>
 </main>
 
