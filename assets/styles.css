@@ -430,6 +430,9 @@ display:flex; align-items:center; gap:1rem; padding:.6rem 1rem
   display:flex;
   flex-direction:column;
   gap:1rem;
+}
+
+.project-box:not([data-expanded="true"]) .project-preview{
   height:100%;
 }
 
@@ -473,6 +476,9 @@ display:flex; align-items:center; gap:1rem; padding:.6rem 1rem
   line-height:1.5;
   margin:0;
   color:var(--text);
+}
+
+.project-box:not([data-expanded="true"]) .project-summary{
   flex-grow:1;
   min-height:4.5em;
 }
