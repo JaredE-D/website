@@ -33,9 +33,10 @@
 <span>Optics, Python, LabVIEW, HFSS, Machining</span>
 </div>
 </header>
+<div class="project-link-slot" aria-hidden="true"></div>
 <p class="project-summary">
   Designed and implemented a high-stability terahertz spectroscopy system for 2D materials 
-  characterization.
+  characterization. Experience throughout optical stabilization, characterization as well as hardware control of cryogenic samples.
 </p>
 <button class="expand-btn" aria-expanded="false" aria-label="Expand project details">
 <span class="expand-text">Read More</span>
@@ -97,8 +98,9 @@
 <span>PyMEEP, SKOpt</span>
 </div>
 </header>
-
-<a class="btn small" href="https://github.com/JaredE-D/photsims" target="_blank" rel="noopener">Repo</a>
+<div class="project-link-slot">
+<a class="btn small" href="https://github.com/JaredE-D/photsims" target="_blank" rel="noopener">Github Repo</a>
+</div>
 <p class="project-summary">
   Optimized microring resonator designs for 1550 nm operation using FDTD simulations and 
   Bayesian optimization. Quality factor values \(\approx 10^6 - 10^7 \)
@@ -163,19 +165,22 @@
 </div>
 </article>
 
-<!-- 
-NOT FINISHED YET, adding in next push
+
 <article id="proj-3" class="project-box card" data-expandable>
 <div class="project-preview">
 <header class="project-head">
 <h2>MMI Inverse Design</h2>
 <div class="meta">
 <span>Project</span>
-<span>PyMeep, Nonlinear-Optimization, Topology Optimization, Inverse Design</span>
+<span>Topology Optimization, Inverse Design</span>
 </div>
 </header>
+<div class="project-link-slot">
+<a class="btn small" href="https://github.com/JaredE-D/inversedesign" target="_blank" rel="noopener">Github Repo</a>
+</div>
 <p class="project-summary">
-  Designed multiple MMIs with varying splitting ratios using topology optimization. Transmission nearing 97% - 93% for 1550nm.
+  Designed compact MMI splitters with target ratios of 90:10 and 60:40 using FDTD-based adjoint inverse design.
+  Achieved high transmission near 1550 nm while meeting minimum-feature constraints.
 </p>
 <button class="expand-btn" aria-expanded="false" aria-label="Expand project details">
 <span class="expand-text">Read More</span>
@@ -187,26 +192,70 @@ NOT FINISHED YET, adding in next push
 <div class="expanded-text">
 <h3>Project Overview</h3>
 <p>
-  This project used topology optimization to perform inverse design in photonics of Multi-mode interferometers to 
-  to achieve different splitting ratios in a small 2.5 \(\mu m\) box. 
+  This project uses topology optimization with adjoint FDTD simulations to inverse-design multi-mode interferometers
+  (MMIs) for custom power splitting. The devices are optimized in a compact \(\sim 2.5 \,\mu m\) design region
+  with fabrication-aware constraints.
 </p>
 <ul class="bullets">
-  <li>Used PyMeep and adjoint simulation to perform gradient calculation for large numbers of parameters</li>
-  <li>Used MPI to spread processing among multiple cores to speed up FDTD simulations</li>
+  <li>Used PyMeep adjoint solvers to compute gradients over thousands of design pixels efficiently.</li>
+  <li>Ran MPI-parallelized FDTD simulations to reduce optimization turnaround time.</li>
+  <li>Designed and validated both 90:10 and 60:40 splitter targets using the same optimization workflow.</li>
 </ul>
 <h3>Technical Implementation</h3>
 <p>
-  This project I implemented topology optimization in python to perform inverse design in photonics of Multi-mode interferometers. 
-  Using NLOpt and the Method of Moving Averages algorithm, optimization was performed over the course of multiple days for different designs.
+  In each iteration, a forward FDTD simulation evaluates field propagation and an adjoint simulation provides the gradient of
+  the objective function with respect to the permittivity distribution. These gradients are then passed to NLOpt (Method of
+  Moving Asymptotes) to update the geometry while projection/filter steps enforce minimum feature sizes.
+</p>
+<p>
+  The resulting devices show strong agreement between target and simulated spectral behavior around 1550 nm, with high total
+  transmission and stable split ratios across a useful wavelength band.
 </p>
 
 </div>
 <div class="expanded-images">
-<img src="../assets/labalign.jpg" alt="THz spectroscopy optical setup, alignment with green laser depicted here" loading="lazy">
+<figure>
+  <img src="../assets/FigM(opt9).png" alt="Figure of Merit by number of sims." loading="lazy">
+  <figcaption>  
+    Objective value versus simulation count during optimization. Step-like changes occur when projection parameters are
+    increased to enforce manufacturable feature sizes.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="../assets/90_10.png" alt="90-10 beamsplitter geometry" loading="lazy">
+  <figcaption>  
+    Topology-optimized MMI geometry for the 90:10 splitting target.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="../assets/optresult(11)_spectra.png" alt="90-10 MMI splitter spectra near 1550 nm" loading="lazy">
+  <figcaption>
+    Spectral response for the <strong>same 90:10 device</strong> shown above. Near 1550 nm, the transmission stays close
+    to the 90:10 objective with high total throughput.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="../assets/60_40.png" alt="60-40 beamsplitter geometry" loading="lazy">
+  <figcaption>
+    Topology-optimized MMI geometry for the 60:40 splitting target.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="../assets/optresult(6)_spectra.png" alt="60-40 MMI splitter spectra near 1550 nm" loading="lazy">
+  <figcaption>
+    Spectral response for the <strong>same 60:40 device</strong> shown above. 
+  </figcaption>
+</figure>
+
+
 </div>
 </div>
 </div>
-</article> -->
+</article>
 
 
 <!-- add more projects above here (PROJECT END)-->
