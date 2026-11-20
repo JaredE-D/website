@@ -3,64 +3,51 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Jared Eng-Denbaars — Portfolio</title>
-<meta name="description" content="Portfolio of Jared Eng-Denbaars: About, History, Projects." />
+<title>Jared Eng-Denbaars</title>
+<meta name="description" content="Jared Eng-Denbaars: AI safety and interpretability research." />
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/styles.css" />
+<script src="assets/theme.js"></script>
 </head>
 <body>
 <header class="site-header">
-<a class="brand" href=""> <img src="favicon.svg" alt="logo" class="logo"> <span>Jared Eng-Denbaars</span></a>
-<button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">☰</button>
-<nav id="siteNav" class="site-nav" data-collapsed="true">
-<a href="index.html" class="active">Home</a>
-<a href="pages/History.html">History</a>
-<a href="pages/projects.html">Projects</a>
-</nav>
+  <a class="brand" href="index.html"><img src="favicon.svg" alt="" class="logo"><span>Jared Eng-Denbaars</span></a>
+  <nav class="site-nav">
+    <a href="index.html" class="active">Home</a>
+    <a href="pages/History.html">History</a>
+    <a href="pages/projects.html">Projects</a>
+  </nav>
+  <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light and dark mode"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
 </header>
 
-<div class="container hero-layout">
-    <div>
-        <main>
-        <section class="hero">
-        <h1 class="centeredmobile" >Hi, I’m <span class="accent">Jared</span></h1>
-        <div class="hero-actions">
-        <a class="btn ghost" href="pages/History.html">View History</a>
-        <a class="btn ghost" href="pages/projects.html">See Projects</a>
-        </div>
-        </section>
+<main class="container">
+  <section>
+    <h1>Jared Eng-Denbaars</h1>
+    <p class="role">AI safety research</p>
+    <ul class="links">
+      <li><a href="mailto:je2755@columbia.edu">Email</a></li>
+      <li><a href="https://github.com/JaredE-D">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/Jengdenbaars">LinkedIn</a></li>
+    </ul>
+  </section>
 
+  <section>
+    <h2>About</h2>
+    <p>
+      I work on AI safety, mostly mechanistic interpretability: reading what a model is doing
+      from its internals. Most recently I tested whether a language model's lies can be decoded
+      from its activations while it is telling them, comparing linear probes, the logit lens and
+      the Jacobian lens on Gemma and Llama. To understand the models I study from the ground up,
+      I also built a Transformer from scratch in PyTorch.
+    </p>
+    <p>
+      Outside of research I play guitar, rice my Linux setup and explore NYC's food.
+    </p>
+    <p class="muted">Interests: interpretability, deception detection, model internals, AI safety.</p>
+  </section>
+</main>
 
-        <section class="about grid">
-        <div>
-        <h2>About Me</h2>
-        <p>
-        I'm a physics educated builder with a passion for understanding, learning and creating. 
-        My journey started with condensed matter research in the materials science of 2D
-        heterostructures, and has brought me to photonics and quantum computing.  
-        </p>
-        <p>
-        Some of my current hobbies are playing guitar, ricing my linux setup or exploring NYC's food.
-        </p>
-        Research Interests: photonics, quantum computing, devices and condensed matter physics.
-        </p>
-        </div>
-        </section>
-        </main>
-
-
-    </div>
-
-    <!-- <img class="hero-image" src="assets/placeholder.png" alt="Jared Eng-Denbaars portrait"> -->
-</div>
-
-<footer class="site-footer">
-<ul class="footer-links">
-<li><a href="mailto:je2755@columbia.edu">Email</a></li>
-<li><a href="https://github.com/JaredE-D" target="_blank" rel="noopener">GitHub</a></li>
-<li><a href="https://www.linkedin.com/in/Jengdenbaars" target="_blank" rel="noopener">LinkedIn</a></li>
-</footer>
-
+<footer class="site-footer">© <span id="year"></span> Jared Eng-Denbaars</footer>
 
 <script src="assets/main.js" defer></script>
 </body>
