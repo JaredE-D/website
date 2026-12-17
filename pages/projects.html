@@ -6,40 +6,45 @@
 <title>Projects · Jared Eng-Denbaars</title>
 <meta name="description" content="AI safety, interpretability and photonics projects by Jared Eng-Denbaars." />
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <link rel="stylesheet" href="../assets/styles.css" />
 <script src="../assets/theme.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" class="logo"><span>Jared Eng-Denbaars</span></a>
+  <div class="identity">
+    <a class="brand" href="../index.html">Jared Eng-Denbaars</a>
+    <p class="pitch">Interpretability research: reading what language models do from their internals.</p>
+  </div>
   <nav class="site-nav">
-    <a href="../index.html">Home</a>
-    <a href="History.html">History</a>
-    <a href="projects.html" class="active">Projects</a>
+    <a href="../index.html">Overview</a>
+    <a href="projects.html" class="active">Write-ups</a>
+    <a href="https://github.com/JaredE-D">GitHub</a>
   </nav>
   <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light and dark mode"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
 </header>
 
 <main class="container">
-  <h1>Projects</h1>
+  <h1>Write-ups</h1>
+  <p class="muted">Full write-ups of the projects on the <a href="../index.html">overview</a>.</p>
 
   <section>
     <h2>AI safety</h2>
 
-    <article id="lie-detection" class="entry" data-expandable>
+    <article id="lie-detection" class="writeup">
       <h3>When Gemma lies, the Jacobian lens reads "error"</h3>
       <p class="meta">Interpretability · linear probes, logit lens, Jacobian lens, activation steering</p>
-      <p class="project-summary">
+      <p>
         Can a lie be read from a model's internals while it is telling it? Under a confound-controlled
         contrast, persona-instructed lies are linearly decodable mid-network in gemma-3-12b-it (0.93 balanced
         accuracy) and Llama-3.1-8B-Instruct (0.90). Every main analysis was pre-registered.
       </p>
-      <div class="project-actions">
-        <button class="expand-btn" aria-expanded="false">Read more</button>
+      <div class="writeup-links">
         <a href="https://github.com/JaredE-D/NandaProj">GitHub</a>
       </div>
-      <div class="project-expanded">
         <h4>Setup</h4>
         <p>
           The model plays a character with a profit or concealment motive, is told the true fact in context,
@@ -76,22 +81,19 @@
           <img src="../assets/lie_probe_12b.png" alt="Lie probe balanced accuracy by layer on gemma-3-12b-it" loading="lazy">
           <figcaption>Lie-probe accuracy by layer on gemma-3-12b-it.</figcaption>
         </figure>
-      </div>
     </article>
 
-    <article id="transformer" class="entry" data-expandable>
+    <article id="transformer" class="writeup">
       <h3>Transformer from scratch</h3>
       <p class="meta">PyTorch · encoder–decoder, English→German translation</p>
-      <p class="project-summary">
+      <p>
         A from-scratch PyTorch implementation of the original Transformer ("Attention Is All You Need"),
         built from raw <code>nn.Linear</code> projections rather than <code>nn.Transformer</code> or
         <code>nn.MultiheadAttention</code>, to understand the internals.
       </p>
-      <div class="project-actions">
-        <button class="expand-btn" aria-expanded="false">Read more</button>
+      <div class="writeup-links">
         <a href="https://github.com/JaredE-D/TransformerBuild">GitHub</a>
       </div>
-      <div class="project-expanded">
         <h4>Implemented</h4>
         <ul class="bullets">
           <li>Sinusoidal positional encoding and scaled token embedding.</li>
@@ -106,24 +108,15 @@
           6 encoder/decoder layers, ~36.9M parameters. Validation loss bottomed out at 1.23 at epoch 19, after
           which the model overfit.
         </p>
-      </div>
     </article>
   </section>
 
   <section>
-    <h2>Photonics &amp; physics</h2>
+    <h2>Previous research: photonics &amp; physics</h2>
 
-    <article id="proj-1" class="entry" data-expandable>
+    <article id="thz" class="writeup">
       <h3>THz Spectroscopy Setup</h3>
       <p class="meta">Research Assistant · Optics, Python, LabVIEW, HFSS, Machining</p>
-      <p class="project-summary">
-        Designed and implemented a high-stability terahertz spectroscopy system for 2D materials
-        characterization. Experience throughout optical stabilization, characterization as well as hardware control of cryogenic samples.
-      </p>
-      <div class="project-actions">
-        <button class="expand-btn" aria-expanded="false">Read more</button>
-      </div>
-      <div class="project-expanded">
         <h4>Project Overview</h4>
         <p>
           Designed and implemented a high-stability terahertz spectroscopy system for 2D materials
@@ -164,21 +157,14 @@
         <figure>
           <img src="../assets/probe.jpg" alt="THz cryogenic probe" loading="lazy">
         </figure>
-      </div>
     </article>
 
-    <article id="proj-2" class="entry" data-expandable>
+    <article id="microring" class="writeup">
       <h3>Microring Q-factor Optimization</h3>
       <p class="meta">Project · PyMEEP, SKOpt</p>
-      <p class="project-summary">
-        Optimized microring resonator designs for 1550 nm operation using FDTD simulations and
-        Bayesian optimization. Quality factor values \(\approx 10^6 - 10^7 \)
-      </p>
-      <div class="project-actions">
-        <button class="expand-btn" aria-expanded="false">Read more</button>
+      <div class="writeup-links">
         <a href="https://github.com/JaredE-D/photsims">GitHub</a>
       </div>
-      <div class="project-expanded">
         <h4>Project Overview</h4>
         <p>
           Optimized microring resonator designs for 1550 nm operation using finite-difference
@@ -223,21 +209,14 @@
             This is a zoomed in plot around \(1550 nm\) displaying the transmission drop as a function of wavelength. A hamming window postprocessing was applied due to the simulation being limited on time, resulting in simulation artifacts at high resonances.
           </figcaption>
         </figure>
-      </div>
     </article>
 
-    <article id="proj-3" class="entry" data-expandable>
+    <article id="mmi" class="writeup">
       <h3>MMI Inverse Design</h3>
       <p class="meta">Project · Topology Optimization, Inverse Design</p>
-      <p class="project-summary">
-        Designed compact MMI splitters with target ratios of 90:10 and 60:40 using FDTD-based adjoint inverse design.
-        Achieved high transmission near 1550 nm while meeting minimum-feature constraints.
-      </p>
-      <div class="project-actions">
-        <button class="expand-btn" aria-expanded="false">Read more</button>
+      <div class="writeup-links">
         <a href="https://github.com/JaredE-D/inversedesign">GitHub</a>
       </div>
-      <div class="project-expanded">
         <h4>Project Overview</h4>
         <p>
           This project uses topology optimization with adjoint FDTD simulations to inverse-design multi-mode interferometers
@@ -285,7 +264,6 @@
           <img src="../assets/optresult(6)_spectra.png" alt="60-40 MMI splitter spectra near 1550 nm" loading="lazy">
           <figcaption>Spectral response for the <strong>same 60:40 device</strong> shown above.</figcaption>
         </figure>
-      </div>
     </article>
   </section>
 </main>

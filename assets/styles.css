@@ -1,13 +1,17 @@
-/* Minimal "paper and ink" theme: flat colors, one accent (links only), hairline separators.
-   Each color is light-dark(light value, dark value). The OS setting picks the scheme
+/* "Research paper" theme: warm paper, serif type, one accent colour.
+   Each colour is light-dark(light value, dark value). The OS setting picks the scheme
    unless the header toggle has set data-theme on <html> (see theme.js). */
 :root{
   color-scheme: light dark;
-  --bg: light-dark(#f8f7f4, #181716);
-  --text: light-dark(#26231f, #e7e4df);
-  --muted: light-dark(#76716a, #9b968f);
-  --accent: light-dark(#a8502e, #e08b62);
-  --border: light-dark(#e5e1da, #2f2c29);
+  --bg: light-dark(#f6f3ec, #1a1917);
+  --text: light-dark(#24211c, #e9e5dd);
+  --muted: light-dark(#776f64, #9d968b);
+  --accent: light-dark(#a8502e, #e48f66);
+  --border: light-dark(#e2dccf, #33302b);
+  --edge: light-dark(#cdc5b6, #46423b);
+  --result-bg: light-dark(#efe9dd, #23211e);
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --measure: 720px;
 }
 :root[data-theme="light"]{color-scheme: light}
@@ -19,7 +23,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font:17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  font:18px/1.6 var(--serif);
   -webkit-font-smoothing:antialiased;
 }
 
@@ -27,127 +31,244 @@ a{color:var(--accent); text-decoration:none}
 a:hover{text-decoration:underline; text-underline-offset:3px}
 
 h1, h2, h3, h4{line-height:1.25; font-weight:600}
-h1{font-size:1.75rem; margin:0 0 .25rem}
-h2{font-size:1.15rem; margin:2.5rem 0 1rem}
+h1{font-size:2rem; margin:0 0 .5rem}
+h2{font-size:1.4rem; margin:0 0 .75rem}
 h3{font-size:1.05rem; margin:0}
-h4{font-size:.95rem; margin:1.5rem 0 .4rem}
+h4{font-size:1rem; margin:1.5rem 0 .4rem}
 p{margin:0 0 1rem}
+ul{margin:0 0 1rem; padding-left:1.2rem}
+li{margin-bottom:.35rem}
 img{max-width:100%; height:auto; display:block}
-code{font-size:.875em}
+code{font-size:.85em}
 /* Keep sub/superscripts from stretching the line they sit in. */
 sub, sup{line-height:0}
 
-.muted, .lead{color:var(--muted)}
-
-.container{
-  max-width:var(--measure);
-  margin:0 auto;
-  padding:3rem 1.25rem 2rem;
+/* Small sans-serif labels, like the metadata lines in a paper. */
+.muted{color:var(--muted)}
+/* Keeps model names like gemma-3-12b-it from breaking at a hyphen. */
+.nowrap{white-space:nowrap}
+.meta, .date, .site-nav, figcaption, .site-footer{
+  font-family:var(--sans);
+  font-size:.8rem;
+  color:var(--muted);
 }
 
-/* ---------- Header / nav ---------- */
+table{border-collapse:collapse; width:100%; margin:0 0 1rem; font-size:.9rem}
+th, td{text-align:left; padding:.35rem .5rem; border-bottom:1px solid var(--border)}
+th{font-weight:600}
+td:last-child, th:last-child{text-align:right; font-variant-numeric:tabular-nums}
+
+figure{margin:1.25rem 0}
+figcaption{margin-top:.5rem; line-height:1.5}
+
+/* ---------- Header ---------- */
 .site-header{
-  max-width:var(--measure);
-  margin:0 auto;
-  padding:1.25rem 1.25rem 0;
   display:flex;
   align-items:center;
-  gap:1rem 1.25rem;
-  flex-wrap:wrap;
+  gap:1.5rem;
+  padding:1.25rem 1.5rem;
+  border-bottom:1px solid var(--border);
 }
-.brand{display:flex; align-items:center; gap:.5rem; color:var(--text); font-weight:600}
+.identity{flex:1; min-width:0}
+.brand{color:var(--text); font-size:1.35rem; font-weight:600}
 .brand:hover{text-decoration:none}
-.logo{width:22px; height:22px}
-.site-nav{display:flex; gap:1.25rem; margin-left:auto}
-
-.theme-toggle{
-  display:flex;
-  padding:.3rem;
-  color:var(--muted);
-  background:none;
-  border:1px solid var(--border);
-  border-radius:50%;
-  cursor:pointer;
-}
-.theme-toggle:hover{color:var(--text)}
+.pitch{margin:0; color:var(--muted); font-style:italic; font-size:.95rem}
+.site-nav{display:flex; flex-wrap:wrap; gap:1.1rem; font-size:.9rem}
 .site-nav a{color:var(--muted)}
 .site-nav a:hover, .site-nav a.active{color:var(--text)}
 
-/* ---------- Home ---------- */
-.role{color:var(--muted); margin:0 0 1rem}
-.links{display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; list-style:none; padding:0; margin:0}
-
-/* ---------- Shared list entries (history + projects) ---------- */
-.entry{
-  padding:1.5rem 0;
-  border-top:1px solid var(--border);
-}
-.entry-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:baseline;
-  gap:.25rem 1rem;
-  flex-wrap:wrap;
-}
-.date{color:var(--muted); font-size:.9rem; font-variant-numeric:tabular-nums; white-space:nowrap}
-.meta{color:var(--muted); font-size:.9rem; margin:.15rem 0 .6rem}
-.bullets{padding-left:1.2rem; margin:0 0 1rem}
-.bullets li{margin:.3rem 0}
-
-/* ---------- History ---------- */
-.history-entry{display:grid; grid-template-columns:1fr 64px; gap:1.25rem}
-.history-entry .logo-img{width:64px; height:64px; object-fit:contain}
-
-.skills{display:grid; grid-template-columns:max-content 1fr; gap:.5rem 1.5rem; margin:0}
-.skills dt{font-weight:600}
-.skills dd{margin:0; color:var(--muted)}
-
-/* ---------- Projects ---------- */
-.project-summary{margin-bottom:.75rem}
-.project-actions{display:flex; gap:1.25rem; align-items:baseline; font-size:.95rem}
-
-.expand-btn{
-  font:inherit;
-  color:var(--accent);
-  background:none;
-  border:none;
+.theme-toggle{
+  display:grid;
+  place-items:center;
+  width:2rem;
+  height:2rem;
   padding:0;
+  border:1px solid var(--border);
+  border-radius:50%;
+  background:transparent;
+  color:var(--text);
   cursor:pointer;
 }
-.expand-btn:hover{text-decoration:underline; text-underline-offset:3px}
-.expand-btn::after{content:" +"}
-.expand-btn[aria-expanded="true"]::after{content:" −"}
+.theme-toggle:hover{border-color:var(--muted)}
 
-.project-expanded{display:none; padding-top:.5rem}
-.entry[data-expanded="true"] .project-expanded{display:block}
+.site-footer{padding:1rem 1.5rem; border-top:1px solid var(--border)}
 
-figure{margin:1.25rem 0}
-/* White behind figures so transparent plots stay legible in dark mode. */
-figure img{background:#fff; border:1px solid var(--border)}
-figcaption{color:var(--muted); font-size:.875rem; margin-top:.4rem}
+/* ---------- Skills list (tree card) ---------- */
+.skills{margin:0}
+.skills dt{font-family:var(--sans); font-size:.72rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-top:.5rem}
+.skills dt:first-child{margin-top:0}
+.skills dd{margin:.1rem 0 0}
 
-table{border-collapse:collapse; font-size:.9rem; margin:0 0 1rem; font-variant-numeric:tabular-nums}
-th, td{text-align:left; padding:.3rem 1rem .3rem 0; border-bottom:1px solid var(--border)}
-th{font-weight:600}
+/* ---------- Landing page: tree ----------
+   Default (phones, touch screens, no JavaScript): every branch and card is shown
+   as an ordinary stacked list. The tree layout below applies only with a mouse. */
+.tree{padding:1.5rem 1rem 2rem; max-width:var(--measure); margin:0 auto}
+.edges{display:none}
+.branch{margin-top:2rem}
+.spot--leaf{margin:1rem 0 0 1rem}
+.spot--hub > .node, .spot--branch > .card, .hint{display:none}
 
-/* ---------- Footer ---------- */
-.site-footer{
-  max-width:var(--measure);
-  margin:0 auto;
-  padding:2rem 1.25rem 3rem;
-  color:var(--muted);
-  font-size:.875rem;
+.node{margin:0; font:600 1.05rem/1.3 var(--serif)}
+.node--branch{font-size:1.3rem}
+.node-sub{display:block; font:.75rem var(--sans); color:var(--muted); font-weight:400}
+
+.card p{margin:0 0 .6rem}
+.card > :last-child{margin-bottom:0}
+.card img{margin:.5rem 0 .6rem; border-radius:3px; max-height:120px; width:auto; max-width:100%}
+.card .meta{margin-bottom:.35rem}
+.card-links{display:flex; gap:1.1rem; font-family:var(--sans); font-size:.85rem}
+.date{font-family:var(--sans); font-size:.75rem; color:var(--muted)}
+
+.result{
+  display:flex;
+  gap:.75rem;
+  align-items:baseline;
+  padding:.7rem .9rem;
+  margin:0 0 .75rem;
+  background:var(--result-bg);
+  border-left:3px solid var(--accent);
+}
+.result p{margin:0}
+.result-number{font-size:1.9rem; font-weight:600; color:var(--accent); line-height:1; font-variant-numeric:tabular-nums}
+
+@media (min-width: 900px) and (hover: hover){
+  .js .landing{
+    height:100vh;
+    display:grid;
+    grid-template-rows:auto minmax(0, 1fr) auto;
+    overflow:hidden;
+  }
+  .js .tree{position:relative; overflow:hidden; max-width:none; margin:0; padding:0}
+  /* Fixed design canvas; main.js sets --scale so it fits the space under the header. */
+  .js .tree-canvas{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:1240px;
+    height:680px;
+    transform:translate(-50%, -50%) scale(var(--scale, 1));
+    font-size:15px;
+    line-height:1.5;
+  }
+  .js .branch{margin:0}
+  .js .spot--hub > .node, .js .spot--branch > .card, .js .hint{display:block}
+
+  /* Each branch has its own line layer covering the whole canvas. */
+  .js .edges{display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+  .edge{stroke:var(--edge); stroke-width:1.25; transition:stroke .25s}
+  .edge--leaf{stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .35s ease .3s}
+  .branch:is(:hover, :focus-within) .edge{stroke:var(--accent)}
+  .branch:is(:hover, :focus-within) .edge--leaf{stroke-dashoffset:0; transition:stroke-dashoffset .35s ease}
+
+  /* A spot is a node (and its hidden card) centred on its (--x, --y) point. */
+  .js .spot{
+    position:absolute;
+    left:calc(var(--x) * 1px);
+    top:calc(var(--y) * 1px);
+    transform:translate(-50%, -50%);
+    margin:0;
+    z-index:1;
+  }
+  .js .spot--branch{left:calc(var(--bx) * 1px); top:calc(var(--by) * 1px)}
+
+  /* Leaves appear in place as their lines draw out to them. They must not slide
+     out from the branch: a leaf passing under the cursor would grab the hover.
+     Closing waits .3s so a diagonal move from branch to leaf does not snap it shut. */
+  .js .spot--leaf{
+    opacity:0;
+    visibility:hidden;
+    transform:translate(-50%, -50%) scale(.8);
+    transition:opacity .2s ease .3s, transform .2s ease .3s, visibility 0s .5s;
+  }
+  .js .branch:is(:hover, :focus-within) .spot--leaf{
+    opacity:1;
+    visibility:visible;
+    transform:translate(-50%, -50%);
+    transition:opacity .25s ease .15s, transform .25s ease .15s, visibility 0s;
+  }
+  .js .branch:is(:hover, :focus-within) .spot{z-index:3}
+  .js .spot:is(:hover, :focus-within){z-index:4}
+
+  .js .node{
+    display:block;
+    padding:.35rem .9rem;
+    border:1px solid var(--edge);
+    border-radius:999px;
+    background:var(--bg);
+    font:400 .95rem/1.3 var(--serif);
+    text-align:center;
+    white-space:nowrap;
+    cursor:default;
+    transition:background .2s, color .2s, border-color .2s;
+  }
+  .js .node--hub{padding:.55rem 1.3rem; font-size:1.15rem; font-weight:600; border-color:var(--text)}
+  .js .node--branch{font-size:1.05rem; font-weight:600; border-color:var(--muted)}
+  .js .node--accent{border-color:var(--accent)}
+  .js .node:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .js .spot:is(:hover, :focus-within) > .node,
+  .js .branch:is(:hover, :focus-within) > .spot--branch > .node{background:var(--accent); border-color:var(--accent); color:var(--bg)}
+  .js .branch:is(:hover, :focus-within) > .spot--branch .node-sub{color:var(--bg)}
+
+  /* Cards fade in from just below their final position. --card-x is the
+     horizontal alignment: centred by default, or flush with the node's edge. */
+  .js .card{
+    --card-x:-50%;
+    position:absolute;
+    top:calc(100% + .6rem);
+    left:50%;
+    width:300px;
+    padding:.85rem 1rem;
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:6px;
+    box-shadow:0 10px 30px -12px rgb(0 0 0 / .25);
+    opacity:0;
+    visibility:hidden;
+    transform:translate(var(--card-x), 10px);
+    transition:opacity .2s ease, transform .25s ease, visibility 0s .25s;
+  }
+  .js .spot--up > .card{top:auto; bottom:calc(100% + .6rem)}
+  .js .spot--start > .card{--card-x:0; left:0}
+  .js .spot--end > .card{--card-x:0; left:auto; right:0}
+  .js .spot:is(:hover, :focus-within) > .card,
+  .js .spot--hub > .card{
+    opacity:1;
+    visibility:visible;
+    transform:translate(var(--card-x), 0);
+    transition:opacity .25s ease, transform .3s ease, visibility 0s;
+  }
+  /* The intro under the centre steps aside while a branch is being explored. */
+  .js .tree:has(.branch:is(:hover, :focus-within)) .spot--hub > .card{opacity:0; visibility:hidden; transform:translate(var(--card-x), 10px)}
+  .hint{font-family:var(--sans); font-size:.75rem; color:var(--muted)}
 }
 
-/* ---------- Small screens ---------- */
-@media (max-width: 560px){
-  body{font-size:16px}
-  .container{padding-top:2rem}
-  /* Keep the theme switch in the top-right corner; nav drops to its own row. */
-  .theme-toggle{margin-left:auto}
-  .site-nav{order:1; width:100%; margin-left:0}
-  .history-entry{grid-template-columns:1fr}
-  .history-entry .logo-img{display:none}
-  .skills{grid-template-columns:1fr; gap:.1rem}
-  .skills dd{margin-bottom:.6rem}
+/* Photos (unlike plots) can be cropped to a strip to keep their card short. */
+.card img.card-photo{width:100%; height:110px; object-fit:cover}
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:0s !important; transition-delay:0s !important}
+}
+
+/* ---------- Write-ups page ---------- */
+.container{max-width:var(--measure); margin:0 auto; padding:2.5rem 1.5rem 4rem}
+.container > section{margin-bottom:3rem}
+.container > section > h2{
+  font-family:var(--sans);
+  font-size:.8rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--muted);
+  padding-bottom:.5rem;
+  border-bottom:1px solid var(--border);
+  margin:0 0 1.5rem;
+}
+.writeup{margin-bottom:3.5rem; scroll-margin-top:1.5rem}
+.writeup h3{font-size:1.4rem}
+.writeup .meta{margin:.3rem 0 1rem}
+.writeup-links{display:flex; gap:1.25rem; font-family:var(--sans); font-size:.9rem; margin-bottom:1rem}
+
+@media (max-width: 640px){
+  body{font-size:17px}
+  .site-header{flex-wrap:wrap; padding:1rem}
+  .identity{flex-basis:100%}
+  .container{padding:2rem 1rem 3rem}
 }
