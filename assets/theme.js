@@ -21,12 +21,21 @@
     const toggle = document.getElementById('themeToggle');
     if (!toggle) return;
 
-    toggle.addEventListener('click', function () {
+    function currentTheme() {
       const osPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const current = root.dataset.theme || (osPrefersDark ? 'dark' : 'light');
-      const next = current === 'dark' ? 'light' : 'dark';
+      return root.dataset.theme || (osPrefersDark ? 'dark' : 'light');
+    }
+    // The label names what a press will do, so screen readers hear the state.
+    function labelToggle() {
+      toggle.setAttribute('aria-label', currentTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+
+    labelToggle();
+    toggle.addEventListener('click', function () {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
       root.dataset.theme = next;
       saveTheme(next);
+      labelToggle();
     });
   });
 })();

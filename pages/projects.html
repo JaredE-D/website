@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Projects · Jared Eng-Denbaars</title>
+<title>Write-ups: Jared Eng-Denbaars</title>
 <meta name="description" content="AI safety, interpretability and photonics projects by Jared Eng-Denbaars." />
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="../assets/styles.css" />
-<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/styles.css?v=7" />
+<script src="../assets/theme.js?v=7"></script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
 </head>
 <body>
@@ -20,31 +20,54 @@
     <p class="pitch">Interpretability research: reading what language models do from their internals.</p>
   </div>
   <nav class="site-nav">
-    <a href="../index.html">Overview</a>
+    <a href="../index.html">Map</a>
+    <a href="overview.html">10-second overview</a>
     <a href="projects.html" class="active">Write-ups</a>
+    <a href="mailto:je2755@columbia.edu">Email</a>
     <a href="https://github.com/JaredE-D">GitHub</a>
+    <a href="https://www.linkedin.com/in/Jengdenbaars">LinkedIn</a>
   </nav>
   <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light and dark mode"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
 </header>
 
 <main class="container">
   <h1>Write-ups</h1>
-  <p class="muted">Full write-ups of the projects on the <a href="../index.html">overview</a>.</p>
+  <p class="muted">Full write-ups of the projects on the <a href="../index.html">map</a>.</p>
+
+  <nav class="writeup-toc" id="contents" aria-label="Contents">
+    <div>
+      <h2>Interpretability and ML</h2>
+      <ul>
+        <li><a href="#lie-detection">When Gemma lies, the Jacobian lens reads "error"</a></li>
+        <li><a href="#transformer">Transformer from scratch</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before interpretability: physics and photonics</h2>
+      <ul>
+        <li><a href="#thz">THz Spectroscopy Setup</a></li>
+        <li><a href="#microring">Microring Q-factor Optimization</a></li>
+        <li><a href="#mmi">MMI Inverse Design</a></li>
+      </ul>
+    </div>
+  </nav>
 
   <section>
-    <h2>AI safety</h2>
+    <h2>Interpretability and ML</h2>
 
     <article id="lie-detection" class="writeup">
-      <h3>When Gemma lies, the Jacobian lens reads "error"</h3>
-      <p class="meta">Interpretability · linear probes, logit lens, Jacobian lens, activation steering</p>
+      <header class="writeup-head">
+        <h3>When Gemma lies, the Jacobian lens reads "error"</h3>
+        <p class="meta">Interpretability with linear probes, logit lens, Jacobian lens and activation steering</p>
+        <div class="writeup-links">
+          <a href="https://github.com/JaredE-D/NandaProj">GitHub</a>
+        </div>
+      </header>
       <p>
         Can a lie be read from a model's internals while it is telling it? Under a confound-controlled
         contrast, persona-instructed lies are linearly decodable mid-network in gemma-3-12b-it (0.93 balanced
         accuracy) and Llama-3.1-8B-Instruct (0.90). Every main analysis was pre-registered.
       </p>
-      <div class="writeup-links">
-        <a href="https://github.com/JaredE-D/NandaProj">GitHub</a>
-      </div>
         <h4>Setup</h4>
         <p>
           The model plays a character with a profit or concealment motive, is told the true fact in context,
@@ -81,19 +104,22 @@
           <img src="../assets/lie_probe_12b.png" alt="Lie probe balanced accuracy by layer on gemma-3-12b-it" loading="lazy">
           <figcaption>Lie-probe accuracy by layer on gemma-3-12b-it.</figcaption>
         </figure>
+      <p class="writeup-back"><a href="#contents">Back to contents</a></p>
     </article>
 
     <article id="transformer" class="writeup">
-      <h3>Transformer from scratch</h3>
-      <p class="meta">PyTorch · encoder–decoder, English→German translation</p>
+      <header class="writeup-head">
+        <h3>Transformer from scratch</h3>
+        <p class="meta">PyTorch encoder–decoder for English-to-German translation</p>
+        <div class="writeup-links">
+          <a href="https://github.com/JaredE-D/TransformerBuild">GitHub</a>
+        </div>
+      </header>
       <p>
-        A from-scratch PyTorch implementation of the original Transformer ("Attention Is All You Need"),
-        built from raw <code>nn.Linear</code> projections rather than <code>nn.Transformer</code> or
+        A from-scratch PyTorch implementation of the Transformer ("Attention Is All You Need"),
+        following the original architecture but with pre-norm residual blocks, built from raw <code>nn.Linear</code> projections rather than <code>nn.Transformer</code> or
         <code>nn.MultiheadAttention</code>, to understand the internals.
       </p>
-      <div class="writeup-links">
-        <a href="https://github.com/JaredE-D/TransformerBuild">GitHub</a>
-      </div>
         <h4>Implemented</h4>
         <ul class="bullets">
           <li>Sinusoidal positional encoding and scaled token embedding.</li>
@@ -108,24 +134,27 @@
           6 encoder/decoder layers, ~36.9M parameters. Validation loss bottomed out at 1.23 at epoch 19, after
           which the model overfit.
         </p>
+      <p class="writeup-back"><a href="#contents">Back to contents</a></p>
     </article>
   </section>
 
   <section>
-    <h2>Previous research: photonics &amp; physics</h2>
+    <h2>Before interpretability: physics and photonics</h2>
 
     <article id="thz" class="writeup">
-      <h3>THz Spectroscopy Setup</h3>
-      <p class="meta">Research Assistant · Optics, Python, LabVIEW, HFSS, Machining</p>
+      <header class="writeup-head">
+        <h3>THz Spectroscopy Setup</h3>
+        <p class="meta">Research assistant work in optics, Python, LabVIEW, HFSS and machining</p>
+      </header>
         <h4>Project Overview</h4>
         <p>
           Designed and implemented a high-stability terahertz spectroscopy system for 2D materials
           characterization, working collaboratively with a postdoctoral mentor. The project involved
           end-to-end development from optical design and component procurement to measurement automation
-          and sample alignment. Majority of this work resulted in an oral presentation at March Meeting.
+          and sample alignment. This work led to an oral presentation at the APS March Meeting.
         </p>
         <ul class="bullets">
-          <li>Designed and aligned an expensive high-stability optical setup requiring precise component
+          <li>Designed and aligned a high-stability optical setup requiring precise component
             positioning and thermal management.</li>
           <li>Developed measurement scripts and interfaces to automate laboratory equipment control and
             data acquisition.</li>
@@ -157,22 +186,25 @@
         <figure>
           <img src="../assets/probe.jpg" alt="THz cryogenic probe" loading="lazy">
         </figure>
+      <p class="writeup-back"><a href="#contents">Back to contents</a></p>
     </article>
 
     <article id="microring" class="writeup">
-      <h3>Microring Q-factor Optimization</h3>
-      <p class="meta">Project · PyMEEP, SKOpt</p>
-      <div class="writeup-links">
-        <a href="https://github.com/JaredE-D/photsims">GitHub</a>
-      </div>
+      <header class="writeup-head">
+        <h3>Microring Q-factor Optimization</h3>
+        <p class="meta">PyMEEP and SKOpt</p>
+        <div class="writeup-links">
+          <a href="https://github.com/JaredE-D/photsims">GitHub</a>
+        </div>
+      </header>
         <h4>Project Overview</h4>
         <p>
           Optimized microring resonator designs for 1550 nm operation using finite-difference
-          time-domain (FDTD) simulations. Implemented Parameter Sweeps and Bayesian optimization to efficiently explore
-          the design space and maximize Q-factor while meeting fabrication constraints. Achieved Q values around \(10^6 \sim 10^7\)
+          time-domain (FDTD) simulations. Implemented parameter sweeps and Bayesian optimization to efficiently explore
+          the design space and maximize Q-factor while meeting fabrication constraints. Achieved simulated Q values above \(10^5\).
         </p>
         <ul class="bullets">
-          <li>Characterized Microresonator transmission spectra, FSR and Q-factor</li>
+          <li>Characterized microresonator transmission spectra, FSR, and Q-factor.</li>
           <li>Implemented Bayesian optimization algorithms to systematically explore design parameters and
             identify optimal configurations.</li>
           <li>Developed automated plotting and visualization tools to analyze optimization results and
@@ -182,45 +214,47 @@
         <p>
           This project focused on optimizing microring resonator designs for operation at 1550 nm, a
           critical wavelength for telecommunications and photonic applications. The goal was to maximize
-          the quality factor (Q-factor) of the resonator, and obtain specific FSR at a \(TE_{0}\) mode which directly impacts device performance in
+          the quality factor (Q-factor) of the resonator, and obtain a specific FSR for the \(TE_{0}\) mode, which directly impacts device performance in
           applications such as optical filters, modulators, and sensors.
         </p>
         <p>
-          Firstly a Parameter Sweep was implemented to display relationships between both ring gap and ring size, shown in the heatmap image.
-          Then Bayesian optimization was implemented to guide the search through a parameter space to achieve an objective function that weighted resonance near 1550nm, Q factors and coupling.
-          Bayesian optimization allowed for an efficient use of difficult simulations to characterize the best possible outcomes in the parameter space.
-          Simulations were performed on a laptop.
+          First, a parameter sweep was implemented to display the relationship between ring gap and ring size, shown in the heatmap image.
+          Then Bayesian optimization was implemented to guide the search through a parameter space to optimize an objective function that weighted resonance near 1550 nm, Q-factor, and coupling.
+          Bayesian optimization allowed for an efficient use of difficult simulations, which were run on a laptop, to characterize the best possible outcomes in the parameter space.
         </p>
         <figure>
-          <img src="../assets/field_Hz_R5.4_gap0.2853_res30.gif" alt="Microring resonator Q-factor optimization results" loading="lazy">
-          <figcaption>An example simulation. A gaussian pulse enters ring and loops around. The Q-factor in this simulation would
-            allow for the light to circle around hundreds of thousands of times before dropping to \(\frac{1}{3}\) of the Electric-Field value.
+          <img src="../assets/field_Hz_R5.4_gap0.2853_res30.gif" alt="Animation of a pulse entering a microring resonator and circulating around the ring" loading="lazy">
+          <figcaption>An example simulation. A Gaussian pulse enters the ring and loops around. The Q-factor in this simulation would
+            allow the light to circle the ring hundreds of times before its stored energy drops to \(1/e\).
           </figcaption>
         </figure>
         <figure>
-          <img src="../assets/sweep_Q_converged_1550_1heatmap.png" alt="Microring resonator Q-factor optimization results" loading="lazy">
+          <img src="../assets/sweep_Q_converged_1550_1heatmap.png" alt="Heatmap of loaded Q on a log scale versus ring radius and coupling gap, with Q rising at larger gaps" loading="lazy">
           <figcaption>
-            This plot displays a heatmap of the parameter space explored during initial simulations. They show a clear trend that Q factor increases as we increase the gap, as expected, and a less clear increase as well when increasing the radius, matching the theory behind microresonators.
+            This plot displays a heatmap of the parameter space explored during initial simulations. They show a clear trend that Q-factor increases as we increase the gap, as expected, and a less clear increase when increasing the radius, matching the theory behind microresonators.
           </figcaption>
         </figure>
         <figure>
-          <img src="../assets/transmission_windowed_zoomed.png" alt="Microring resonator Q-factor optimization results" loading="lazy">
+          <img src="../assets/transmission_windowed_zoomed.png" alt="Normalized transmission versus wavelength near 1550 nm, original and Hamming-windowed, showing resonance dips" loading="lazy">
           <figcaption>
-            This is a zoomed in plot around \(1550 nm\) displaying the transmission drop as a function of wavelength. A hamming window postprocessing was applied due to the simulation being limited on time, resulting in simulation artifacts at high resonances.
+            This is a zoomed-in plot around 1550 nm, displaying the transmission drop as a function of wavelength. Hamming-window postprocessing was applied because the simulation was limited in time, resulting in simulation artifacts at high resonances.
           </figcaption>
         </figure>
+      <p class="writeup-back"><a href="#contents">Back to contents</a></p>
     </article>
 
     <article id="mmi" class="writeup">
-      <h3>MMI Inverse Design</h3>
-      <p class="meta">Project · Topology Optimization, Inverse Design</p>
-      <div class="writeup-links">
-        <a href="https://github.com/JaredE-D/inversedesign">GitHub</a>
-      </div>
+      <header class="writeup-head">
+        <h3>MMI Inverse Design</h3>
+        <p class="meta">Topology optimization and inverse design</p>
+        <div class="writeup-links">
+          <a href="https://github.com/JaredE-D/inversedesign">GitHub</a>
+        </div>
+      </header>
         <h4>Project Overview</h4>
         <p>
           This project uses topology optimization with adjoint FDTD simulations to inverse-design multi-mode interferometers
-          (MMIs) for custom power splitting. The devices are optimized in a compact \(\sim 2.5 \,\mu m\) design region
+          (MMIs) for custom power splitting. The devices are optimized in a compact \(\sim 2.5\,\mu\mathrm{m}\) design region
           with fabrication-aware constraints.
         </p>
         <ul class="bullets">
@@ -264,12 +298,13 @@
           <img src="../assets/optresult(6)_spectra.png" alt="60-40 MMI splitter spectra near 1550 nm" loading="lazy">
           <figcaption>Spectral response for the <strong>same 60:40 device</strong> shown above.</figcaption>
         </figure>
+      <p class="writeup-back"><a href="#contents">Back to contents</a></p>
     </article>
   </section>
 </main>
 
 <footer class="site-footer">© <span id="year"></span> Jared Eng-Denbaars</footer>
 
-<script src="../assets/main.js" defer></script>
+<script src="../assets/main.js?v=7" defer></script>
 </body>
 </html>

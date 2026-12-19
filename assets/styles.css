@@ -1,17 +1,20 @@
-/* "Research paper" theme: warm paper, serif type, one accent colour.
-   Each colour is light-dark(light value, dark value). The OS setting picks the scheme
-   unless the header toggle has set data-theme on <html> (see theme.js). */
+/* "Lab notebook" theme: icy blue-grey paper (the dark theme's navy, turned light),
+   blue-black ink, one cobalt accent.
+   Serif for reading, a grotesk for labels (map nodes, nav, metadata), like the
+   annotations on a figure. Each colour is light-dark(light value, dark value).
+   The OS setting picks the scheme unless the header toggle has set data-theme
+   on <html> (see theme.js). */
 :root{
   color-scheme: light dark;
-  --bg: light-dark(#f6f3ec, #1a1917);
-  --text: light-dark(#24211c, #e9e5dd);
-  --muted: light-dark(#776f64, #9d968b);
-  --accent: light-dark(#a8502e, #e48f66);
-  --border: light-dark(#e2dccf, #33302b);
-  --edge: light-dark(#cdc5b6, #46423b);
-  --result-bg: light-dark(#efe9dd, #23211e);
+  --bg: light-dark(#eef2f7, #141821);
+  --text: light-dark(#0f1522, #e4e6e0);
+  --muted: light-dark(#566176, #9ba1ab);
+  --accent: light-dark(#2c4db8, #8da6f5);
+  --border: light-dark(#d3dae5, #2a303b);
+  --edge: light-dark(#b7c1cf, #3a414e);
+  --result-bg: light-dark(#e2e8f0, #1b2029);
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --measure: 720px;
 }
 :root[data-theme="light"]{color-scheme: light}
@@ -23,15 +26,16 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font:18px/1.6 var(--serif);
+  font:18px/1.65 var(--serif);
   -webkit-font-smoothing:antialiased;
 }
 
 a{color:var(--accent); text-decoration:none}
 a:hover{text-decoration:underline; text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
 
-h1, h2, h3, h4{line-height:1.25; font-weight:600}
-h1{font-size:2rem; margin:0 0 .5rem}
+h1, h2, h3, h4{line-height:1.2; font-weight:600}
+h1{font-size:2.2rem; margin:0 0 .5rem; letter-spacing:-.01em}
 h2{font-size:1.4rem; margin:0 0 .75rem}
 h3{font-size:1.05rem; margin:0}
 h4{font-size:1rem; margin:1.5rem 0 .4rem}
@@ -43,13 +47,15 @@ code{font-size:.85em}
 /* Keep sub/superscripts from stretching the line they sit in. */
 sub, sup{line-height:0}
 
-/* Small sans-serif labels, like the metadata lines in a paper. */
+/* Small grotesk labels, like the metadata lines in a paper. */
 .muted{color:var(--muted)}
 /* Keeps model names like gemma-3-12b-it from breaking at a hyphen. */
 .nowrap{white-space:nowrap}
+/* Read by screen readers, not shown. */
+.visually-hidden{position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
 .meta, .date, .site-nav, figcaption, .site-footer{
   font-family:var(--sans);
-  font-size:.8rem;
+  font-size:.82rem;
   color:var(--muted);
 }
 
@@ -66,16 +72,18 @@ figcaption{margin-top:.5rem; line-height:1.5}
   display:flex;
   align-items:center;
   gap:1.5rem;
-  padding:1.25rem 1.5rem;
+  padding:1.1rem 1.5rem;
   border-bottom:1px solid var(--border);
 }
 .identity{flex:1; min-width:0}
-.brand{color:var(--text); font-size:1.35rem; font-weight:600}
+.brand{color:var(--text); font-size:1.3rem; font-weight:600; letter-spacing:-.005em}
 .brand:hover{text-decoration:none}
 .pitch{margin:0; color:var(--muted); font-style:italic; font-size:.95rem}
-.site-nav{display:flex; flex-wrap:wrap; gap:1.1rem; font-size:.9rem}
+.site-nav{display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; font-size:.9rem}
 .site-nav a{color:var(--muted)}
-.site-nav a:hover, .site-nav a.active{color:var(--text)}
+.site-nav a:hover{color:var(--text); text-decoration:none}
+/* The current page: ink colour plus an accent underline, so it reads without colour too. */
+.site-nav a.active{color:var(--text); box-shadow:inset 0 -2px 0 var(--accent)}
 
 .theme-toggle{
   display:grid;
@@ -93,44 +101,170 @@ figcaption{margin-top:.5rem; line-height:1.5}
 
 .site-footer{padding:1rem 1.5rem; border-top:1px solid var(--border)}
 
-/* ---------- Skills list (tree card) ---------- */
-.skills{margin:0}
-.skills dt{font-family:var(--sans); font-size:.72rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-top:.5rem}
-.skills dt:first-child{margin-top:0}
-.skills dd{margin:.1rem 0 0}
+/* ---------- Entry: map or overview ----------
+   The inline script in index.html adds .entry-open before first paint, once per
+   visit, and only when JavaScript runs; without it the entry never shows.
+   Two halves, each one way in, with a glimpse of where it leads. Pointing well
+   into a half (main.js sets data-lean outside the middle 30%) or focusing it
+   widens it and quiets the other, so the choice feels made before the click. */
+.entry{display:none}
+.entry-open body{overflow:hidden}
+.entry-open .entry{
+  display:flex;
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:var(--bg);
+}
+/* The dialog itself takes focus on load only so Tab starts inside it. */
+.entry:focus{outline:none}
 
-/* ---------- Landing page: tree ----------
-   Default (phones, touch screens, no JavaScript): every branch and card is shown
-   as an ordinary stacked list. The tree layout below applies only with a mouse. */
-.tree{padding:1.5rem 1rem 2rem; max-width:var(--measure); margin:0 auto}
-.edges{display:none}
-.branch{margin-top:2rem}
-.spot--leaf{margin:1rem 0 0 1rem}
-.spot--hub > .node, .spot--branch > .card, .hint{display:none}
+.entry-half{
+  flex:1 1 0;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  margin:0;
+  padding:0;
+  border:0;
+  background:var(--bg);
+  color:var(--text);
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  transition:flex-grow .5s cubic-bezier(.3, .7, .2, 1);
+}
+.entry-half:hover{text-decoration:none}
+.entry-half--map{background:var(--result-bg); border-right:1px solid var(--border)}
+.entry[data-lean="map"] .entry-half--map,
+.entry[data-lean="overview"] .entry-half--overview,
+.entry-half:focus-visible{flex-grow:1.45}
+.entry[data-lean="map"] .entry-half--overview .entry-body,
+.entry[data-lean="overview"] .entry-half--map .entry-body,
+.entry:has(.entry-half:focus-visible) .entry-half:not(:focus-visible) .entry-body{opacity:.45}
+.entry-half:focus-visible{outline:3px solid var(--accent); outline-offset:-8px}
 
-.node{margin:0; font:600 1.05rem/1.3 var(--serif)}
-.node--branch{font-size:1.3rem}
-.node-sub{display:block; font:.75rem var(--sans); color:var(--muted); font-weight:400}
+.entry-body{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  padding:clamp(1.5rem, 5vh, 3.5rem) clamp(1.5rem, 5vw, 4.5rem);
+  transition:opacity .35s;
+}
+.entry-glimpse{display:block; flex:1; min-height:0; position:relative; overflow:hidden}
 
+/* The choice itself, at the foot of each half. */
+.entry-choice{display:block; padding-top:1.25rem; border-top:1px solid var(--border)}
+.entry-title{
+  display:block;
+  margin:0 0 .3rem;
+  font:600 clamp(1.6rem, 2.6vw, 2.2rem)/1.1 var(--serif);
+  letter-spacing:-.01em;
+}
+.entry-title span{box-shadow:inset 0 -2px 0 transparent; transition:box-shadow .3s}
+.entry[data-lean="map"] .entry-half--map .entry-title span,
+.entry[data-lean="overview"] .entry-half--overview .entry-title span,
+.entry-half:focus-visible .entry-title span{box-shadow:inset 0 -3px 0 var(--accent)}
+.entry-note{display:block; font:400 .95rem/1.5 var(--sans); color:var(--muted)}
+
+/* Map glimpse: the whole stream, drawn by main.js to fit the half as it widens. */
+.entry-glimpse .stream-dots{position:absolute; inset:0; width:100%; height:100%}
+
+/* Overview glimpse: the real overview, fixed-width so it does not reflow while
+   the half widens. On short screens it runs out of room and fades at the foot. */
+.entry-half--overview .entry-glimpse{
+  -webkit-mask-image:linear-gradient(to bottom, #000 85%, transparent);
+          mask-image:linear-gradient(to bottom, #000 85%, transparent);
+}
+.glimpse-overview{display:block; width:min(34rem, 100%)}
+.glimpse-name{
+  display:block;
+  margin:0 0 .75rem;
+  font:600 clamp(2.8rem, 5.6vw, 4.8rem)/.95 var(--serif);
+  letter-spacing:-.025em;
+}
+.glimpse-name span{display:block}
+.glimpse-lede{display:block; margin:0 0 2rem; max-width:26rem; font-size:1.15rem; line-height:1.45; color:var(--muted)}
+.glimpse-facts{display:grid; grid-template-columns:4.5rem 1fr; gap:.9rem 1.25rem; font-size:.98rem; line-height:1.5}
+.glimpse-label{font:600 .8rem/1.9 var(--sans); color:var(--muted)}
+.glimpse-items span{display:block; margin:0 0 .35rem}
+
+@media (max-width: 760px){
+  .entry-open .entry{flex-direction:column; overflow-y:auto}
+  .entry-half{flex:none; min-height:50svh}
+  .entry-half--map{border-right:0; border-bottom:1px solid var(--border)}
+  /* Widening makes no sense stacked; keep both halves at full strength. */
+  .entry:has(.entry-half:focus-visible) .entry-half:not(:focus-visible) .entry-body{opacity:1}
+  .entry-glimpse{min-height:9rem}
+  .entry-half--map .entry-glimpse{min-height:14rem}
+  .glimpse-facts{display:none}
+  .glimpse-lede{margin-bottom:1rem}
+}
+
+/* ---------- Map: a residual stream with trees ----------
+   Each area of work is a tree growing off the stream, oldest nearest the
+   embedding, and each project a leaf. Default (phones, touch screens, no
+   JavaScript): the trees are a list read top to bottom with every card's content
+   inline, and main.js draws the stream down the left gutter with a branch to each
+   leaf. With a mouse on a wide screen the figure fills the space under the header
+   and cards open on hover or focus. */
+.map{--gutter:64px; max-width:var(--measure); margin:0 auto; padding:1.5rem 1rem 2.5rem}
+/* The map takes focus when the entry closes, so the next Tab lands on a leaf. */
+.map:focus{outline:none}
+.map-canvas{position:relative}
+
+/* A canvas cannot read CSS variables, so the two dot colours are parked on
+   properties the canvas does not otherwise use, where they resolve to rgb(). */
+.stream-dots{color:var(--muted); outline-color:var(--accent)}
+.map .stream-dots{display:none}
+.js .map .stream-dots{display:block; position:absolute; left:0; top:0; width:var(--gutter); height:100%}
+.layer-axis{display:none}
+
+.map-now{margin:0 0 2rem}
+
+.trees, .leaves{list-style:none; margin:0; padding:0}
+.trees{padding-left:var(--gutter)}
+.tree{margin:0 0 2rem}
+.tree-name{margin:0 0 .8rem; font:600 .85rem/1.4 var(--sans); color:var(--muted)}
+.leaf{margin:0 0 1.5rem; font-size:1rem}
+
+/* A leaf's label is a plot marker (the ring) and a grotesk caption. It is a
+   button (inside the leaf's h3) so it can report and toggle its card. */
+.leaf-label{display:flex; align-items:flex-start; gap:.6rem; margin:0 0 .35rem; padding:0; border:0; background:none; color:inherit; text-align:left; font:500 1rem/1.4 var(--sans)}
+.leaf-label::before{
+  content:"";
+  flex:none;
+  width:11px;
+  height:11px;
+  margin-top:calc(.7em - 5.5px);
+  border:1.6px solid var(--text);
+  border-radius:50%;
+  background:var(--bg);
+  transition:background .2s, border-color .2s, transform .2s;
+}
+.leaf-label > span{display:flex; flex-direction:column}
+.leaf-label small{font-size:.8em; font-weight:400; color:var(--muted)}
+/* A headline result, in the accent: above the label on the wide figure. */
+.headline{font:600 .85em/1.4 var(--sans); font-style:normal; color:var(--accent); font-variant-numeric:tabular-nums}
+.leaf--current .leaf-label::before{background:var(--accent); border-color:var(--accent)}
+
+.card{margin-left:calc(11px + .6rem); font-size:.95rem}
 .card p{margin:0 0 .6rem}
 .card > :last-child{margin-bottom:0}
 .card img{margin:.5rem 0 .6rem; border-radius:3px; max-height:120px; width:auto; max-width:100%}
+/* Photos (unlike plots) can be cropped to a strip to keep their card short. */
+.card img.card-photo{width:100%; height:110px; object-fit:cover}
 .card .meta{margin-bottom:.35rem}
 .card-links{display:flex; gap:1.1rem; font-family:var(--sans); font-size:.85rem}
-.date{font-family:var(--sans); font-size:.75rem; color:var(--muted)}
+.date{font-size:.78rem; margin-left:.4rem; white-space:nowrap}
 
-.result{
-  display:flex;
-  gap:.75rem;
-  align-items:baseline;
-  padding:.7rem .9rem;
-  margin:0 0 .75rem;
-  background:var(--result-bg);
-  border-left:3px solid var(--accent);
-}
-.result p{margin:0}
-.result-number{font-size:1.9rem; font-weight:600; color:var(--accent); line-height:1; font-variant-numeric:tabular-nums}
+/* The one orchestrated moment: the figure is wiped in from the embedding to the
+   output (main.js), and each leaf appears as the wipe reaches it. */
+@keyframes appear{from{opacity:0}}
 
+/* WIDE_LAYOUT in main.js must match this query. */
 @media (min-width: 900px) and (hover: hover){
   .js .landing{
     height:100vh;
@@ -138,137 +272,194 @@ figcaption{margin-top:.5rem; line-height:1.5}
     grid-template-rows:auto minmax(0, 1fr) auto;
     overflow:hidden;
   }
-  .js .tree{position:relative; overflow:hidden; max-width:none; margin:0; padding:0}
-  /* Fixed design canvas; main.js sets --scale so it fits the space under the header. */
-  .js .tree-canvas{
+  .js .map{position:relative; overflow:hidden; max-width:none; margin:0; padding:0}
+  /* Laid out in design units (--figure-width x --figure-height, from main.js) and
+     scaled by --scale to fill the map exactly. */
+  .js .map-canvas{
     position:absolute;
-    left:50%;
-    top:50%;
-    width:1240px;
-    height:680px;
-    transform:translate(-50%, -50%) scale(var(--scale, 1));
+    left:0;
+    top:0;
+    width:calc(var(--figure-width, 1240) * 1px);
+    height:calc(var(--figure-height, 680) * 1px);
+    transform-origin:0 0;
+    transform:scale(var(--scale, 1));
     font-size:15px;
     line-height:1.5;
   }
-  .js .branch{margin:0}
-  .js .spot--hub > .node, .js .spot--branch > .card, .js .hint{display:block}
+  .js .map .stream-dots{width:100%; height:100%}
+  .js .layer-axis{display:block; position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+  .layer-axis path{fill:none; stroke:var(--border); stroke-width:1}
+  .layer-axis text{font:500 11px var(--sans); fill:var(--muted); text-anchor:middle; font-variant-numeric:tabular-nums}
 
-  /* Each branch has its own line layer covering the whole canvas. */
-  .js .edges{display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
-  .edge{stroke:var(--edge); stroke-width:1.25; transition:stroke .25s}
-  .edge--leaf{stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .35s ease .3s}
-  .branch:is(:hover, :focus-within) .edge{stroke:var(--accent)}
-  .branch:is(:hover, :focus-within) .edge--leaf{stroke-dashoffset:0; transition:stroke-dashoffset .35s ease}
+  /* Now sits at the output end of the stream, above the axis. */
+  .js .map-now{position:absolute; right:40px; bottom:56px; width:300px; margin:0}
 
-  /* A spot is a node (and its hidden card) centred on its (--x, --y) point. */
-  .js .spot{
+  /* Trees and their lists keep no box of their own; names and leaves are placed
+     on the figure at (--x, --y), set by main.js from the tree's shape. */
+  .js .trees{padding:0}
+  .js .tree{margin:0}
+  .js .tree-name{
     position:absolute;
     left:calc(var(--x) * 1px);
     top:calc(var(--y) * 1px);
-    transform:translate(-50%, -50%);
+    translate:-100% -50%;
+    margin:0;
+    font:italic 500 13px/1.3 var(--sans);
+    white-space:nowrap;
+  }
+  .js .leaf{
+    position:absolute;
+    left:calc(var(--x) * 1px);
+    top:calc(var(--y) * 1px);
     margin:0;
     z-index:1;
+    font-size:15px;
   }
-  .js .spot--branch{left:calc(var(--bx) * 1px); top:calc(var(--by) * 1px)}
+  .js .leaf:is(:hover, :focus-within){z-index:5}
 
-  /* Leaves appear in place as their lines draw out to them. They must not slide
-     out from the branch: a leaf passing under the cursor would grab the hover.
-     Closing waits .3s so a diagonal move from branch to leaf does not snap it shut. */
-  .js .spot--leaf{
-    opacity:0;
-    visibility:hidden;
-    transform:translate(-50%, -50%) scale(.8);
-    transition:opacity .2s ease .3s, transform .2s ease .3s, visibility 0s .5s;
-  }
-  .js .branch:is(:hover, :focus-within) .spot--leaf{
-    opacity:1;
-    visibility:visible;
-    transform:translate(-50%, -50%);
-    transition:opacity .25s ease .15s, transform .25s ease .15s, visibility 0s;
-  }
-  .js .branch:is(:hover, :focus-within) .spot{z-index:3}
-  .js .spot:is(:hover, :focus-within){z-index:4}
-
-  .js .node{
-    display:block;
-    padding:.35rem .9rem;
-    border:1px solid var(--edge);
-    border-radius:999px;
-    background:var(--bg);
-    font:400 .95rem/1.3 var(--serif);
-    text-align:center;
-    white-space:nowrap;
-    cursor:default;
-    transition:background .2s, color .2s, border-color .2s;
-  }
-  .js .node--hub{padding:.55rem 1.3rem; font-size:1.15rem; font-weight:600; border-color:var(--text)}
-  .js .node--branch{font-size:1.05rem; font-weight:600; border-color:var(--muted)}
-  .js .node--accent{border-color:var(--accent)}
-  .js .node:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
-  .js .spot:is(:hover, :focus-within) > .node,
-  .js .branch:is(:hover, :focus-within) > .spot--branch > .node{background:var(--accent); border-color:var(--accent); color:var(--bg)}
-  .js .branch:is(:hover, :focus-within) > .spot--branch .node-sub{color:var(--bg)}
-
-  /* Cards fade in from just below their final position. --card-x is the
-     horizontal alignment: centred by default, or flush with the node's edge. */
-  .js .card{
-    --card-x:-50%;
+  /* The marker sits on the branch's tip; below the stream the caption hangs under
+     it, above the stream it stands on top, headline first. */
+  .js .leaf-label{
     position:absolute;
-    top:calc(100% + .6rem);
-    left:50%;
+    left:0;
+    top:-5.5px;
+    translate:-50% 0;
+    flex-direction:column;
+    align-items:center;
+    gap:.3rem;
+    margin:0;
+    font-size:14px;
+    line-height:1.5;
+    white-space:nowrap;
+    text-align:center;
+    cursor:default;
+  }
+  .js .tree--above .leaf-label{top:auto; bottom:-5.5px; flex-direction:column-reverse}
+  .js .leaf-label::before{margin:0}
+  .js .leaf-label > span{align-items:center; padding:0 .25rem; background:var(--bg); border-radius:2px}
+  .js .leaf-label small{font-size:12px}
+  .js .headline{order:-1; font-size:13px}
+  .js .leaf-label:focus-visible{outline:none}
+  .js .leaf-label:focus-visible > span{outline:2px solid var(--accent); outline-offset:2px}
+  .js .leaf:is(:hover, :focus-within) .leaf-label{color:var(--accent)}
+  .js .leaf:is(:hover, :focus-within) .leaf-label::before{background:var(--accent); border-color:var(--accent); transform:scale(1.25)}
+
+  .js .card{
+    position:absolute;
+    left:-150px;
     width:300px;
+    margin:0;
     padding:.85rem 1rem;
     background:var(--bg);
     border:1px solid var(--border);
     border-radius:6px;
-    box-shadow:0 10px 30px -12px rgb(0 0 0 / .25);
+    box-shadow:0 14px 30px -18px rgb(20 26 40 / .45);
     opacity:0;
     visibility:hidden;
-    transform:translate(var(--card-x), 10px);
-    transition:opacity .2s ease, transform .25s ease, visibility 0s .25s;
+    translate:0 6px;
+    transition:opacity .2s, translate .25s, visibility 0s .25s;
   }
-  .js .spot--up > .card{top:auto; bottom:calc(100% + .6rem)}
-  .js .spot--start > .card{--card-x:0; left:0}
-  .js .spot--end > .card{--card-x:0; left:auto; right:0}
-  .js .spot:is(:hover, :focus-within) > .card,
-  .js .spot--hub > .card{
+  /* Cards open across the stream, away from their label: downward for trees
+     above it, upward for trees below. */
+  .js .tree--above .card{top:18px}
+  .js .tree--below .card{bottom:18px}
+  .js .card--start{left:-20px}
+  .js .card--end{left:auto; right:-20px}
+  .js .leaf:is(:hover, :focus-within) .card{
     opacity:1;
     visibility:visible;
-    transform:translate(var(--card-x), 0);
-    transition:opacity .25s ease, transform .3s ease, visibility 0s;
+    translate:0 0;
+    transition:opacity .2s, translate .25s, visibility 0s;
   }
-  /* The intro under the centre steps aside while a branch is being explored. */
-  .js .tree:has(.branch:is(:hover, :focus-within)) .spot--hub > .card{opacity:0; visibility:hidden; transform:translate(var(--card-x), 10px)}
-  .hint{font-family:var(--sans); font-size:.75rem; color:var(--muted)}
+  /* Closed from its button or with Escape while still hovered or focused (main.js). */
+  .js .leaf.is-dismissed .card{
+    opacity:0;
+    visibility:hidden;
+    translate:0 6px;
+    transition:opacity .2s, translate .25s, visibility 0s .25s;
+  }
+
+  .js .map.is-revealing :is(.leaf, .tree-name){animation:appear .4s ease-out backwards; animation-delay:var(--appear-delay, 0s)}
 }
 
-/* Photos (unlike plots) can be cropped to a strip to keep their card short. */
-.card img.card-photo{width:100%; height:110px; object-fit:cover}
 @media (prefers-reduced-motion: reduce){
-  *{transition-duration:0s !important; transition-delay:0s !important}
+  *{transition-duration:0s !important; transition-delay:0s !important; animation:none !important}
 }
+
+/* ---------- 10-second overview ---------- */
+.overview{max-width:44rem; margin:0 auto; padding:clamp(2rem, 7vh, 4.5rem) 1.5rem 3rem}
+.overview h1{font-size:clamp(2.4rem, 5.5vw, 3.4rem); line-height:1; letter-spacing:-.02em; margin:0 0 .6rem}
+.overview .lede{font-size:1.2rem; color:var(--muted); margin:0 0 2.25rem}
+/* Label column on the left, facts on the right: scannable top to bottom. */
+.facts{display:grid; grid-template-columns:6.5rem 1fr; gap:1.4rem 1.5rem; margin:0}
+/* Line height matches one line of body text so each label sits level with its first fact. */
+.facts dt{font:600 .85rem/2.18 var(--sans); color:var(--muted)}
+.facts dd{margin:0}
+.facts ul{list-style:none; padding:0; margin:0}
+.facts li{margin:0 0 .6rem}
+.facts li:last-child{margin-bottom:0}
+.contact{display:flex; flex-wrap:wrap; gap:.3rem 1.25rem; font-family:var(--sans); font-size:1rem}
+.overview-more{margin:2.75rem 0 0; padding-top:1rem; border-top:1px solid var(--border); font-family:var(--sans); font-size:.9rem; color:var(--muted)}
 
 /* ---------- Write-ups page ---------- */
 .container{max-width:var(--measure); margin:0 auto; padding:2.5rem 1.5rem 4rem}
 .container > section{margin-bottom:3rem}
 .container > section > h2{
-  font-family:var(--sans);
-  font-size:.8rem;
-  text-transform:uppercase;
-  letter-spacing:.08em;
+  font:600 1rem var(--sans);
   color:var(--muted);
   padding-bottom:.5rem;
   border-bottom:1px solid var(--border);
   margin:0 0 1.5rem;
 }
 .writeup{margin-bottom:3.5rem; scroll-margin-top:1.5rem}
-.writeup h3{font-size:1.4rem}
+.writeup h3{font-size:1.45rem; letter-spacing:-.005em}
 .writeup .meta{margin:.3rem 0 1rem}
 .writeup-links{display:flex; gap:1.25rem; font-family:var(--sans); font-size:.9rem; margin-bottom:1rem}
 
+/* Contents list: two columns, grouped by section, so the page's structure is visible at the top. */
+.writeup-toc{
+  display:grid; grid-template-columns:1fr 1fr; gap:1.5rem 2.5rem;
+  margin:0 0 3.5rem; padding:1.25rem 0;
+  border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+}
+.writeup-toc h2{font:600 .95rem var(--sans); color:var(--muted); margin:0 0 .5rem}
+.writeup-toc ul{list-style:none; margin:0; padding:0; font-family:var(--sans); font-size:.95rem; line-height:1.45}
+.writeup-toc li{margin:0 0 .45rem}
+
+/* Each project starts with a heavy ink rule and large vertical space, so the boundary reads at a glance. */
+.writeup{margin:0 0 6rem; border-top:3px solid var(--text)}
+.writeup:last-child{margin-bottom:1rem}
+
+/* Tinted header band with an accent edge: marks the title block as the start of a new unit. */
+.writeup-head{
+  background:var(--result-bg);
+  border-left:4px solid var(--accent);
+  padding:1.1rem 1.4rem 1rem;
+  margin:0 0 1.75rem;
+}
+.writeup-head h3{margin:0}
+.writeup-head .meta{margin:.35rem 0 0}
+.writeup-head .writeup-links{margin:.8rem 0 0}
+
+/* Closes the project and gives a way back up, with a hairline to end the unit. */
+.writeup-back{
+  margin:2.5rem 0 0; padding-top:.9rem;
+  border-top:1px solid var(--border);
+  font:500 .9rem var(--sans);
+}
+
+@media (max-width: 640px){
+  .writeup-toc{grid-template-columns:1fr}
+  .writeup{margin-bottom:4.5rem}
+  .writeup-head{padding:.9rem 1rem}
+}
+
 @media (max-width: 640px){
   body{font-size:17px}
-  .site-header{flex-wrap:wrap; padding:1rem}
-  .identity{flex-basis:100%}
+  /* Name and theme toggle share the first row; the nav gets its own row below. */
+  .site-header{flex-wrap:wrap; gap:.75rem 1rem; padding:1rem}
+  .site-nav{order:3; flex-basis:100%}
   .container{padding:2rem 1rem 3rem}
+  .facts{grid-template-columns:1fr; gap:.15rem}
+  .facts dd{margin-bottom:1.1rem}
 }

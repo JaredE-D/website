@@ -8,169 +8,196 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="assets/styles.css" />
-<!-- Lets the CSS switch to the tree layout only when the script that draws its lines will run. -->
-<script>document.documentElement.classList.add('js');</script>
-<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="assets/styles.css?v=7" />
+<!-- .js lets the CSS switch to the drawn stream only when the script that draws it will run.
+     .entry-open offers the map-or-overview choice once per visit; it is set here, before
+     first paint, so the map never flashes up first. -->
+<script>
+document.documentElement.classList.add('js');
+try { if (!sessionStorage.getItem('entryChosen')) document.documentElement.classList.add('entry-open'); } catch (e) {}
+</script>
+<script src="assets/theme.js?v=7"></script>
 </head>
 <body class="landing">
+<!-- The entry: two halves, each one way in. Pointing well into a half (outside the
+     middle 30% of the screen) or focusing it widens it.
+     The map half is a button (it closes the entry onto the map behind it);
+     the overview half is a link to its page. The glimpses are previews only. -->
+<div class="entry" id="entry" role="dialog" aria-modal="true" aria-label="Choose a way in" tabindex="-1">
+  <button class="entry-half entry-half--map" type="button" id="exploreMap">
+    <span class="entry-body">
+      <span class="entry-glimpse" aria-hidden="true"><canvas class="stream-dots" id="entryGlimpse"></canvas></span>
+      <span class="entry-choice">
+        <span class="entry-title"><span>Explore the map</span></span>
+        <span class="entry-note">Every project as a branch off a residual stream, physics to interpretability.</span>
+      </span>
+    </span>
+  </button>
+
+  <a class="entry-half entry-half--overview" href="pages/overview.html" id="chooseOverview">
+    <span class="entry-body">
+      <!-- Copied from pages/overview.html; keep the two in step. -->
+      <span class="entry-glimpse" aria-hidden="true">
+        <span class="glimpse-overview">
+          <span class="glimpse-name"><span>Jared</span> <span>Eng-Denbaars</span></span>
+          <span class="glimpse-lede">Interpretability research hoping to understand what models do.</span>
+          <span class="glimpse-facts">
+            <span class="glimpse-label">Now</span>
+            <span class="glimpse-items">
+              <span>SPAR fellow, Supervised Program for Alignment Research</span>
+              <span>M.S. Quantum Science &amp; Technology, Columbia, December 2026</span>
+            </span>
+            <span class="glimpse-label">Interests</span>
+            <span class="glimpse-items">
+              <span>Probing what models are &quot;thinking&quot;, directly from their activations.</span>
+              <span>Scaling that up into monitorability and scalable oversight.</span>
+              <span>Using that understanding to fix training when alignment goes wrong.</span>
+            </span>
+            <span class="glimpse-label">Work</span>
+            <span class="glimpse-items">
+              <span>Lie detection: persona-instructed lies are linearly decodable mid-network, with 0.93 balanced accuracy on <span class="nowrap">gemma-3-12b-it</span>.</span>
+              <span>Time-horizon manifolds (SPAR): how language models represent a stated planning horizon, studied with activation patching and steering across several models.</span>
+              <span>Condensed matter physics and photonics: terahertz spectroscopy at UCSB, then microring resonator and inverse-designed splitter simulations.</span>
+            </span>
+            <span class="glimpse-label">Skills</span>
+            <span class="glimpse-items"><span>Linear probes, logit and Jacobian lens, activation patching and steering; PyTorch, TransformerLens, nnsight</span></span>
+            <span class="glimpse-label">Contact</span>
+            <span class="glimpse-items"><span>Email, GitHub, LinkedIn</span></span>
+          </span>
+        </span>
+      </span>
+      <span class="entry-choice">
+        <span class="entry-title"><span>10-second overview</span></span>
+        <span class="entry-note">Current position, interests, one line per project and contact.</span>
+      </span>
+    </span>
+  </a>
+</div>
+
 <header class="site-header">
   <div class="identity">
     <a class="brand" href="index.html">Jared Eng-Denbaars</a>
     <p class="pitch">Interpretability research: reading what language models do from their internals.</p>
   </div>
   <nav class="site-nav">
+    <a href="index.html" class="active">Map</a>
+    <a href="pages/overview.html">10-second overview</a>
+    <a href="pages/projects.html">Write-ups</a>
     <a href="mailto:je2755@columbia.edu">Email</a>
     <a href="https://github.com/JaredE-D">GitHub</a>
     <a href="https://www.linkedin.com/in/Jengdenbaars">LinkedIn</a>
-    <a href="pages/projects.html">Write-ups</a>
   </nav>
   <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light and dark mode"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
 </header>
 
-<!-- The tree is laid out on a fixed 1240x680 canvas that main.js scales to fit the
-     screen, so cards and nodes keep the same geometry at every size.
-     Positions are canvas pixels: --x/--y for a node, --bx/--by for a branch.
-     Card placement: spot--up opens the card above the node, spot--start / spot--end
-     align it to the node's left / right edge so it stays on screen.
-     Hovering or focusing a branch grows its leaves (pure CSS); main.js only draws the lines. -->
-<main id="tree" class="tree">
-<div class="tree-canvas">
-  <div class="spot spot--hub" style="--x:580;--y:290">
-    <p class="node node--hub" tabindex="0">Jared</p>
-    <div class="card card--hub">
-      <div class="result">
-        <p class="result-number">0.93</p>
-        <p>balanced accuracy decoding a model's lies from its activations, mid-network in <span class="nowrap">gemma-3-12b-it</span>.</p>
-      </div>
-      <p><strong>Now:</strong> a research project in SPAR, the Supervised Program for Alignment Research.</p>
-      <p class="hint">Hover a branch to explore.</p>
-    </div>
-  </div>
+<!-- The map: a residual stream, embedding to output, with each area of work a tree
+     growing off it and each project a leaf. Trees and leaves are listed newest first;
+     data-layer (0 to 48) is where a tree leaves the stream, and tree--above / tree--below
+     picks its side on wide screens. main.js draws the stream and the branches and places
+     the leaves. On phones, touch screens and without JavaScript the trees are a list,
+     read top to bottom with every card's content inline. -->
+<main class="map" id="map" tabindex="-1">
+<h1 class="visually-hidden">Research map</h1>
+<div class="map-canvas">
+  <canvas class="stream-dots" id="streamDots" aria-hidden="true"></canvas>
+  <svg class="layer-axis" id="layerAxis" aria-hidden="true"></svg>
 
-  <section class="branch" style="--bx:820;--by:170">
-    <svg class="edges" aria-hidden="true"></svg>
-    <div class="spot spot--branch">
-      <h2 class="node node--branch node--accent" tabindex="0">Interp write-ups</h2>
-      <div class="card"><p>Interpretability projects: decoding lies from a model's activations, and a Transformer built from scratch to understand the internals.</p></div>
-    </div>
+  <p class="map-now"><strong>Now:</strong> SPAR fellow, studying how language models represent a stated planning horizon. Next: scaling what probes can read into monitoring and oversight, and using it to fix training.</p>
 
-    <div class="spot spot--leaf" style="--x:580;--y:50">
-      <h3 class="node" tabindex="0">Lie detection</h3>
-      <div class="card">
-        <p class="meta">Probes · logit lens · Jacobian lens</p>
-        <p>Persona-instructed lies are linearly decodable mid-network: <strong>0.93</strong> balanced accuracy on gemma-3-12b-it, 0.90 on Llama-3.1-8B. At a lie, the Jacobian lens reads "error".</p>
-        <img src="assets/lie_probe_12b.png" alt="Lie-probe balanced accuracy by layer on gemma-3-12b-it" loading="lazy">
-        <p class="card-links"><a href="pages/projects.html#lie-detection">Full write-up →</a> <a href="https://github.com/JaredE-D/NandaProj">GitHub</a></p>
-      </div>
-    </div>
+  <ol class="trees">
+    <li class="tree tree--above" data-layer="37">
+      <h2 class="tree-name">Interpretability</h2>
+      <ol class="leaves">
+        <li class="leaf leaf--current">
+          <h3><button class="leaf-label" type="button" aria-controls="card-time-horizon"><span>Time-horizon manifolds<small>SPAR fellow, now</small></span></button></h3>
+          <div class="card card--end" id="card-time-horizon">
+            <p><strong>SPAR fellow</strong>, Supervised Program for Alignment Research <span class="date">current</span></p>
+            <p><em>Time-horizon manifolds:</em> how language models represent a stated planning horizon, studied with activation patching and steering across several models.</p>
+          </div>
+        </li>
+        <li class="leaf">
+          <h3><button class="leaf-label" type="button" aria-controls="card-lie-detection"><span>Lie detection<small>Linear probes</small><em class="headline">0.93 balanced accuracy</em></span></button></h3>
+          <div class="card" id="card-lie-detection">
+            <p class="meta">Linear probes, logit lens and Jacobian lens</p>
+            <p>Persona-instructed lies are linearly decodable mid-network: <strong>0.93</strong> balanced accuracy on <span class="nowrap">gemma-3-12b-it</span>, 0.90 on Llama-3.1-8B-Instruct. At a lie, the Jacobian lens reads "error".</p>
+            <img src="assets/lie_probe_12b.png" alt="Lie-probe balanced accuracy by layer on gemma-3-12b-it" loading="lazy">
+            <p class="card-links"><a href="pages/projects.html#lie-detection">Read the write-up</a> <a href="https://github.com/JaredE-D/NandaProj">GitHub</a></p>
+          </div>
+        </li>
+        <li class="leaf">
+          <h3><button class="leaf-label" type="button" aria-controls="card-transformer"><span>Transformer from scratch<small>PyTorch</small></span></button></h3>
+          <div class="card" id="card-transformer">
+            <p class="meta">PyTorch, English-to-German translation</p>
+            <p>The original Transformer built from raw <code>nn.Linear</code> layers, not <code>nn.Transformer</code>: <strong>36.9M</strong> parameters trained on Multi30k to a validation loss of 1.23.</p>
+            <p class="card-links"><a href="pages/projects.html#transformer">Read the write-up</a> <a href="https://github.com/JaredE-D/TransformerBuild">GitHub</a></p>
+          </div>
+        </li>
+      </ol>
+    </li>
 
-    <div class="spot spot--leaf" style="--x:1080;--y:50">
-      <h3 class="node" tabindex="0">Transformer from scratch</h3>
-      <div class="card">
-        <p class="meta">PyTorch · English → German</p>
-        <p>The original Transformer built from raw <code>nn.Linear</code> layers, not <code>nn.Transformer</code>: <strong>36.9M</strong> parameters trained on Multi30k to a validation loss of 1.23.</p>
-        <p class="card-links"><a href="pages/projects.html#transformer">Full write-up →</a> <a href="https://github.com/JaredE-D/TransformerBuild">GitHub</a></p>
-      </div>
-    </div>
-  </section>
+    <li class="tree tree--below" data-layer="26">
+      <ol class="leaves">
+        <li class="leaf">
+          <h3><button class="leaf-label" type="button" aria-controls="card-ms"><span>M.S. Quantum Science<small>Columbia, 2025–Dec 2026</small></span></button></h3>
+          <div class="card" id="card-ms">
+            <p><strong>M.S. Quantum Science &amp; Technology, Columbia</strong> <span class="date">2025–Dec 2026</span><br>GPA 3.93 (in progress)</p>
+          </div>
+        </li>
+      </ol>
+    </li>
 
-  <section class="branch" style="--bx:250;--by:350">
-    <svg class="edges" aria-hidden="true"></svg>
-    <div class="spot spot--branch spot--start">
-      <h2 class="node node--branch" tabindex="0">CV</h2>
-      <div class="card"><p>Physics at UC Santa Barbara, now an M.S. at Columbia and alignment research in SPAR.</p></div>
-    </div>
+    <li class="tree tree--above" data-layer="17">
+      <h2 class="tree-name">Photonics</h2>
+      <ol class="leaves">
+        <li class="leaf">
+          <h3><button class="leaf-label" type="button" aria-controls="card-mmi"><span>MMI inverse design<small>Topology optimization</small></span></button></h3>
+          <div class="card" id="card-mmi">
+            <p class="meta">Adjoint FDTD and topology optimization</p>
+            <p>Inverse-designed compact 90:10 and 60:40 splitters in a ~2.5 µm region, with high transmission near 1550 nm.</p>
+            <img src="assets/90_10.png" alt="Topology-optimized 90:10 MMI splitter geometry" loading="lazy">
+            <p class="card-links"><a href="pages/projects.html#mmi">Read the write-up</a> <a href="https://github.com/JaredE-D/inversedesign">GitHub</a></p>
+          </div>
+        </li>
+        <li class="leaf">
+          <h3><button class="leaf-label" type="button" aria-controls="card-microring"><span>Microring Q-factor<small>FDTD simulation</small><em class="headline">Simulated Q &gt; 10<sup>5</sup></em></span></button></h3>
+          <div class="card" id="card-microring">
+            <p class="meta">PyMEEP FDTD with Bayesian optimization</p>
+            <p>Optimized microring resonators for 1550 nm, reaching simulated quality factors above 10<sup>5</sup>.</p>
+            <img src="assets/sweep_Q_converged_1550_1heatmap.png" alt="Heatmap of Q-factor over ring gap and radius" loading="lazy">
+            <p class="card-links"><a href="pages/projects.html#microring">Read the write-up</a> <a href="https://github.com/JaredE-D/photsims">GitHub</a></p>
+          </div>
+        </li>
+      </ol>
+    </li>
 
-    <div class="spot spot--leaf spot--start" style="--x:90;--y:50">
-      <h3 class="node" tabindex="0">Experience</h3>
-      <div class="card">
-        <!-- TODO(Jared): add your SPAR role title, start date and a one-line project description. -->
-        <p><strong>SPAR</strong>, Supervised Program for Alignment Research <span class="date">· current</span><br>AI safety research project.</p>
-        <p><strong>Research Assistant, AFYLab, UCSB</strong> <span class="date">· 2023 – 2025</span><br>Built a THz pump-probe spectroscopy setup; automated measurement with Python. Oral talk at the APS March Meeting.</p>
-      </div>
-    </div>
+    <li class="tree tree--below" data-layer="5">
+      <h2 class="tree-name">Physics</h2>
+      <ol class="leaves">
+        <li class="leaf">
+          <h3><button class="leaf-label" type="button" aria-controls="card-thz"><span>THz spectroscopy<small>Condensed matter, AFYLab</small></span></button></h3>
+          <div class="card" id="card-thz">
+            <p class="meta">Optics, Python and LabVIEW at AFYLab, UCSB</p>
+            <p><strong>Research Assistant, AFYLab, UCSB</strong> <span class="date">2023–2025</span><br>Designed and built a high-stability THz pump-probe spectroscopy system for 2D materials, from optical layout to acquisition automated in Python. Oral talk at the APS March Meeting.</p>
+            <img class="card-photo" src="assets/labalign.jpg" alt="THz optical setup during alignment with a green laser" loading="lazy">
+            <p class="card-links"><a href="pages/projects.html#thz">Read the write-up</a></p>
+          </div>
+        </li>
+        <li class="leaf">
+          <h3><button class="leaf-label" type="button" aria-controls="card-bs"><span>B.S. Physics<small>UCSB, 2021–2025</small></span></button></h3>
+          <div class="card card--start" id="card-bs">
+            <p><strong>B.S. Physics, UC Santa Barbara</strong> <span class="date">2021–2025</span><br>GPA 3.67, Dean's Honor List three times</p>
+          </div>
+        </li>
+      </ol>
+    </li>
 
-    <div class="spot spot--leaf spot--start" style="--x:400;--y:50">
-      <h3 class="node" tabindex="0">Skills</h3>
-      <div class="card">
-        <dl class="skills">
-          <dt>Interpretability</dt><dd>Linear probes, logit &amp; Jacobian lens, activation steering</dd>
-          <dt>ML</dt><dd>PyTorch, TransformerLens, nnsight, Hugging Face Transformers</dd>
-          <dt>Programming</dt><dd>Python, C++, Git, MATLAB, LaTeX</dd>
-          <dt>Data</dt><dd>NumPy, SciPy, scikit-learn, Matplotlib</dd>
-          <dt>Lab</dt><dd>THz spectroscopy, optics, PyVisa, LabVIEW, CAD, PCB design</dd>
-        </dl>
-      </div>
-    </div>
-
-    <div class="spot spot--leaf spot--start" style="--x:90;--y:470">
-      <h3 class="node" tabindex="0">Education</h3>
-      <div class="card">
-        <p><strong>M.S. Quantum Science &amp; Technology, Columbia</strong> <span class="date">· 2025 – 2027</span><br>GPA 4.07 (in progress)</p>
-        <p><strong>B.S. Physics, UC Santa Barbara</strong> <span class="date">· 2021 – 2025</span><br>GPA 3.67 · Dean's Honor List three times</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="branch" style="--bx:820;--by:470">
-    <svg class="edges" aria-hidden="true"></svg>
-    <div class="spot spot--branch">
-      <h2 class="node node--branch" tabindex="0">Previous research <span class="node-sub">physics &amp; engineering</span></h2>
-      <div class="card"><p>Before AI safety: terahertz spectroscopy in a condensed-matter lab, then photonic device simulation and inverse design.</p></div>
-    </div>
-
-    <div class="spot spot--leaf spot--end" style="--x:1150;--y:250">
-      <h3 class="node" tabindex="0">THz spectroscopy</h3>
-      <div class="card">
-        <p class="meta">AFYLab, UCSB · optics, Python, LabVIEW</p>
-        <p>Designed and built a high-stability terahertz spectroscopy system for 2D materials, from optical layout to automated acquisition.</p>
-        <img class="card-photo" src="assets/labalign.jpg" alt="THz optical setup during alignment with a green laser" loading="lazy">
-        <p class="card-links"><a href="pages/projects.html#thz">Full write-up →</a></p>
-      </div>
-    </div>
-
-    <div class="spot spot--leaf spot--up spot--end" style="--x:620;--y:640">
-      <h3 class="node" tabindex="0">Microring Q-factor</h3>
-      <div class="card">
-        <p class="meta">PyMEEP FDTD · Bayesian optimization</p>
-        <p>Optimized microring resonators for 1550 nm, reaching quality factors of about 10<sup>6</sup>–10<sup>7</sup>.</p>
-        <img src="assets/sweep_Q_converged_1550_1heatmap.png" alt="Heatmap of Q-factor over ring gap and radius" loading="lazy">
-        <p class="card-links"><a href="pages/projects.html#microring">Full write-up →</a> <a href="https://github.com/JaredE-D/photsims">GitHub</a></p>
-      </div>
-    </div>
-
-    <div class="spot spot--leaf spot--up spot--end" style="--x:1150;--y:640">
-      <h3 class="node" tabindex="0">MMI inverse design</h3>
-      <div class="card">
-        <p class="meta">Adjoint FDTD · topology optimization</p>
-        <p>Inverse-designed compact 90:10 and 60:40 splitters in a ~2.5 µm region, with high transmission near 1550 nm.</p>
-        <img src="assets/90_10.png" alt="Topology-optimized 90:10 MMI splitter geometry" loading="lazy">
-        <p class="card-links"><a href="pages/projects.html#mmi">Full write-up →</a> <a href="https://github.com/JaredE-D/inversedesign">GitHub</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="branch" style="--bx:300;--by:600">
-    <svg class="edges" aria-hidden="true"></svg>
-    <div class="spot spot--branch spot--up">
-      <h2 class="node node--branch" tabindex="0">Outside research</h2>
-      <div class="card"><p>What I do away from the desk.</p></div>
-    </div>
-
-    <div class="spot spot--leaf spot--up spot--start" style="--x:470;--y:650">
-      <h3 class="node" tabindex="0">Guitar</h3>
-      <div class="card">
-        <p>I like learning new songs and experimenting with tone on both acoustic and electric.</p>
-      </div>
-    </div>
-  </section>
+  </ol>
 </div>
 </main>
 
 <footer class="site-footer">© <span id="year"></span> Jared Eng-Denbaars</footer>
 
-<script src="assets/main.js" defer></script>
+<script src="assets/main.js?v=7" defer></script>
 </body>
 </html>
