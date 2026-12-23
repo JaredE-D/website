@@ -155,8 +155,8 @@ figcaption{margin-top:.5rem; line-height:1.5}
 }
 .entry-glimpse{display:block; flex:1; min-height:0; position:relative; overflow:hidden}
 
-/* The choice itself, at the foot of each half. */
-.entry-choice{display:block; padding-top:1.25rem; border-top:1px solid var(--border)}
+/* The choice itself, at the head of each half, so both names read first. */
+.entry-choice{display:block; padding-bottom:1.25rem; margin-bottom:1.5rem; border-bottom:1px solid var(--border)}
 .entry-title{
   display:block;
   margin:0 0 .3rem;
@@ -168,6 +168,18 @@ figcaption{margin-top:.5rem; line-height:1.5}
 .entry[data-lean="overview"] .entry-half--overview .entry-title span,
 .entry-half:focus-visible .entry-title span{box-shadow:inset 0 -3px 0 var(--accent)}
 .entry-note{display:block; font:400 .95rem/1.5 var(--sans); color:var(--muted)}
+
+/* "or" sits on the divider, so the two halves read as a choice. It belongs to the
+   map half (and moves with the divider as a half widens), overlapping the
+   overview half; clicks pass through to whichever half is underneath. */
+.entry-half--map{position:relative; z-index:1; overflow:visible}
+.entry-or{
+  position:absolute; top:50%; right:0; transform:translate(50%, -50%);
+  display:grid; place-items:center; width:3rem; height:3rem; border-radius:50%;
+  background:var(--bg); border:1px solid var(--border);
+  font:italic 400 1.1rem/1 var(--serif); color:var(--muted);
+  pointer-events:none;
+}
 
 /* Map glimpse: the whole stream, drawn by main.js to fit the half as it widens. */
 .entry-glimpse .stream-dots{position:absolute; inset:0; width:100%; height:100%}
@@ -189,12 +201,13 @@ figcaption{margin-top:.5rem; line-height:1.5}
 .glimpse-lede{display:block; margin:0 0 2rem; max-width:26rem; font-size:1.15rem; line-height:1.45; color:var(--muted)}
 .glimpse-facts{display:grid; grid-template-columns:4.5rem 1fr; gap:.9rem 1.25rem; font-size:.98rem; line-height:1.5}
 .glimpse-label{font:600 .8rem/1.9 var(--sans); color:var(--muted)}
-.glimpse-items span{display:block; margin:0 0 .35rem}
+.glimpse-items > span{display:block; margin:0 0 .35rem}
 
 @media (max-width: 760px){
   .entry-open .entry{flex-direction:column; overflow-y:auto}
   .entry-half{flex:none; min-height:50svh}
   .entry-half--map{border-right:0; border-bottom:1px solid var(--border)}
+  .entry-or{top:auto; bottom:0; right:50%; transform:translate(50%, 50%)}
   /* Widening makes no sense stacked; keep both halves at full strength. */
   .entry:has(.entry-half:focus-visible) .entry-half:not(:focus-visible) .entry-body{opacity:1}
   .entry-glimpse{min-height:9rem}
@@ -411,47 +424,35 @@ figcaption{margin-top:.5rem; line-height:1.5}
   border-bottom:1px solid var(--border);
   margin:0 0 1.5rem;
 }
-.writeup{margin-bottom:3.5rem; scroll-margin-top:1.5rem}
+/* Each project is a collapsed <details>: the page opens as a list of titles, and a click opens one.
+   The heavy ink rule on top keeps the boundary between projects readable when several are open. */
+.writeup{margin:0 0 1.25rem; border-top:3px solid var(--text); scroll-margin-top:1.5rem}
+.writeup[open]{margin-bottom:3.5rem}
 .writeup h3{font-size:1.45rem; letter-spacing:-.005em}
-.writeup .meta{margin:.3rem 0 1rem}
-.writeup-links{display:flex; gap:1.25rem; font-family:var(--sans); font-size:.9rem; margin-bottom:1rem}
 
-/* Contents list: two columns, grouped by section, so the page's structure is visible at the top. */
-.writeup-toc{
-  display:grid; grid-template-columns:1fr 1fr; gap:1.5rem 2.5rem;
-  margin:0 0 3.5rem; padding:1.25rem 0;
-  border-top:1px solid var(--border); border-bottom:1px solid var(--border);
-}
-.writeup-toc h2{font:600 .95rem var(--sans); color:var(--muted); margin:0 0 .5rem}
-.writeup-toc ul{list-style:none; margin:0; padding:0; font-family:var(--sans); font-size:.95rem; line-height:1.45}
-.writeup-toc li{margin:0 0 .45rem}
-
-/* Each project starts with a heavy ink rule and large vertical space, so the boundary reads at a glance. */
-.writeup{margin:0 0 6rem; border-top:3px solid var(--text)}
-.writeup:last-child{margin-bottom:1rem}
-
-/* Tinted header band with an accent edge: marks the title block as the start of a new unit. */
+/* The title band is the click target, with a plus/minus at the right edge showing what a click does. */
 .writeup-head{
+  display:block; list-style:none; cursor:pointer; position:relative;
   background:var(--result-bg);
   border-left:4px solid var(--accent);
-  padding:1.1rem 1.4rem 1rem;
-  margin:0 0 1.75rem;
+  padding:1.1rem 3.25rem 1rem 1.4rem;
 }
+.writeup-head::-webkit-details-marker{display:none}
+.writeup-head::after{
+  content:"+"; position:absolute; right:1.25rem; top:50%; transform:translateY(-50%);
+  font:400 1.6rem/1 var(--sans); color:var(--accent);
+}
+.writeup[open] > .writeup-head::after{content:"\2212"}
+.writeup-head:hover h3{color:var(--accent)}
 .writeup-head h3{margin:0}
 .writeup-head .meta{margin:.35rem 0 0}
-.writeup-head .writeup-links{margin:.8rem 0 0}
 
-/* Closes the project and gives a way back up, with a hairline to end the unit. */
-.writeup-back{
-  margin:2.5rem 0 0; padding-top:.9rem;
-  border-top:1px solid var(--border);
-  font:500 .9rem var(--sans);
-}
+.writeup-body{padding-top:1.5rem}
+.writeup-links{display:flex; gap:1.25rem; font-family:var(--sans); font-size:.9rem; margin:0 0 1rem}
 
 @media (max-width: 640px){
-  .writeup-toc{grid-template-columns:1fr}
-  .writeup{margin-bottom:4.5rem}
-  .writeup-head{padding:.9rem 1rem}
+  .writeup-head{padding:.9rem 2.75rem .9rem 1rem}
+  .writeup-head::after{right:1rem}
 }
 
 @media (max-width: 640px){

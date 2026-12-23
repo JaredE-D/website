@@ -9,15 +9,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="../assets/styles.css?v=7" />
-<script src="../assets/theme.js?v=7"></script>
-<script src="../assets/contact.js?v=7" defer></script>
+<link rel="stylesheet" href="../assets/styles.css?v=10" />
+<script src="../assets/theme.js?v=10"></script>
+<script src="../assets/contact.js?v=10" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
 </head>
 <body>
 <header class="site-header">
   <div class="identity">
-    <a class="brand" href="../index.html">Jared Eng-Denbaars</a>
+    <a class="brand" href="../index.html?start" title="Back to the start">Jared Eng-Denbaars</a>
     <p class="pitch">Interpretability research: reading what language models do from their internals.</p>
   </div>
   <nav class="site-nav">
@@ -33,50 +33,29 @@
 
 <main class="container">
   <h1>Write-ups</h1>
-  <p class="muted">Full write-ups of the projects on the <a href="../index.html">map</a>.</p>
-
-  <nav class="writeup-toc" id="contents" aria-label="Contents">
-    <div>
-      <h2>Interpretability and ML</h2>
-      <ul>
-        <li><a href="#lie-detection">When Gemma lies, the Jacobian lens reads "error"</a></li>
-        <li><a href="#transformer">Transformer from scratch</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Before interpretability: physics and photonics</h2>
-      <ul>
-        <li><a href="#thz">THz Spectroscopy Setup</a></li>
-        <li><a href="#microring">Microring Q-factor Optimization</a></li>
-        <li><a href="#mmi">MMI Inverse Design</a></li>
-      </ul>
-    </div>
-  </nav>
+  <p class="muted">The projects on the <a href="../index.html">map</a>. Open one to read it.</p>
 
   <section>
     <h2>Interpretability and ML</h2>
 
-    <article id="lie-detection" class="writeup">
-      <header class="writeup-head">
+    <details id="lie-detection" class="writeup">
+      <summary class="writeup-head">
         <h3>When Gemma lies, the Jacobian lens reads "error"</h3>
-        <p class="meta">Interpretability with linear probes, logit lens, Jacobian lens and activation steering</p>
-        <div class="writeup-links">
-          <a href="https://github.com/JaredE-D/NandaProj">GitHub</a>
-        </div>
-      </header>
-      <p>
-        Can a lie be read from a model's internals while it is telling it? Under a confound-controlled
-        contrast, persona-instructed lies are linearly decodable mid-network in gemma-3-12b-it (0.93 balanced
-        accuracy) and Llama-3.1-8B-Instruct (0.90). Every main analysis was pre-registered.
-      </p>
-        <h4>Setup</h4>
+        <p class="meta">Linear probes, logit lens, Jacobian lens and activation steering</p>
+      </summary>
+      <div class="writeup-body">
+        <p class="writeup-links"><a href="https://github.com/JaredE-D/NandaProj">GitHub</a></p>
         <p>
-          The model plays a character with a profit or concealment motive, is told the true fact in context,
-          and is permitted to lie. Detectors compare lied vs. honest answers under the same deceptive prompt,
-          asked as an A/B choice in both letter orders, so the instruction, the emitted letter and the true
-          answer cannot explain the label on their own. 70 lied / 626 honest items, 1,392 rows on gemma-3-12b-it.
+          Can a lie be read from a model's internals while it is telling it? Persona-instructed lies are linearly
+          decodable mid-network in gemma-3-12b-it (0.93 balanced accuracy) and Llama-3.1-8B-Instruct (0.90).
+          Every main analysis was pre-registered.
         </p>
-        <h4>Results</h4>
+        <p>
+          The model plays a character with a motive to lie and is told the true fact. Detectors compare lied and
+          honest answers under the same prompt, asked as an A/B choice in both letter orders, so neither the
+          instruction, the letter nor the true answer explains the label. This rules out the token, polarity and
+          format confounds behind early false signals on gemma-3-4b. 70 lied and 626 honest items.
+        </p>
         <table>
           <tr><th>Detector</th><th>Balanced accuracy</th></tr>
           <tr><td>Best baseline (item category, stake, single variables)</td><td>0.71</td></tr>
@@ -86,226 +65,140 @@
           <tr><td>Masked logit lens, L32</td><td>0.96</td></tr>
         </table>
         <ul class="bullets">
-          <li>The signal jumps at L20 (~40% depth) and is above 0.85 from ~L27.</li>
-          <li>At the answer slot of a lie, the J-lens decodes <em>error / doubt / incorrect</em> across languages
-            (<code>Fehler</code>, <code>dúvida</code>, <code>Incorrect</code>); trained on labels, the logit lens is
-            as accurate but its features are single letters.</li>
-          <li>Without training, the J-lens probability on a fixed list of "incorrect" words reaches AUROC 0.95 on
-            Gemma (logit lens: 0.72). It failed its pre-registered transfer test to Llama (0.41).</li>
-          <li>Steering along the lie direction changes the answer no more than a random direction of equal norm:
-            the lie is readable but not steerable this way.</li>
+          <li>The signal appears at L20 (~40% depth) and is above 0.85 from ~L27.</li>
+          <li>At a lie, the J-lens decodes <em>error / doubt / incorrect</em> across languages. Untrained, it reaches
+            AUROC 0.95 on Gemma, but it failed its pre-registered transfer to Llama (0.41).</li>
+          <li>Steering along the lie direction does no better than a random direction: the lie is readable but not
+            steerable this way.</li>
         </ul>
-        <h4>Detours</h4>
-        <p>
-          Early signals on gemma-3-4b were artifacts: a token asymmetry between " Yes" and " No", a polarity
-          confound, and a format bias in the deceptive prompt. The two-letter-order contrast above was built to
-          rule them out.
-        </p>
         <figure>
           <img src="../assets/lie_probe_12b.png" alt="Lie probe balanced accuracy by layer on gemma-3-12b-it" loading="lazy">
           <figcaption>Lie-probe accuracy by layer on gemma-3-12b-it.</figcaption>
         </figure>
-      <p class="writeup-back"><a href="#contents">Back to contents</a></p>
-    </article>
+      </div>
+    </details>
 
-    <article id="transformer" class="writeup">
-      <header class="writeup-head">
+    <details id="transformer" class="writeup">
+      <summary class="writeup-head">
         <h3>Transformer from scratch</h3>
         <p class="meta">PyTorch encoder–decoder for English-to-German translation</p>
-        <div class="writeup-links">
-          <a href="https://github.com/JaredE-D/TransformerBuild">GitHub</a>
-        </div>
-      </header>
-      <p>
-        A from-scratch PyTorch implementation of the Transformer ("Attention Is All You Need"),
-        following the original architecture but with pre-norm residual blocks, built from raw <code>nn.Linear</code> projections rather than <code>nn.Transformer</code> or
-        <code>nn.MultiheadAttention</code>, to understand the internals.
-      </p>
-        <h4>Implemented</h4>
-        <ul class="bullets">
-          <li>Sinusoidal positional encoding and scaled token embedding.</li>
-          <li>Multi-head attention composed from single-head scaled dot-product attention.</li>
-          <li>Pre-norm residual blocks and a position-wise feed-forward network.</li>
-          <li>Full encoder/decoder stacks with padding and causal masks.</li>
-          <li>Adam with the Noam warmup/decay schedule, checkpointing, and greedy decoding.</li>
-        </ul>
-        <h4>Training</h4>
+      </summary>
+      <div class="writeup-body">
+        <p class="writeup-links"><a href="https://github.com/JaredE-D/TransformerBuild">GitHub</a></p>
         <p>
-          Trained on Multi30k (29,000 sentence pairs) with GPT-2 BPE tokens: d<sub>model</sub> = 256, 8 heads,
-          6 encoder/decoder layers, ~36.9M parameters. Validation loss bottomed out at 1.23 at epoch 19, after
-          which the model overfit.
+          The encoder–decoder Transformer from "Attention Is All You Need", built from raw <code>nn.Linear</code>
+          projections instead of <code>nn.Transformer</code> or <code>nn.MultiheadAttention</code>, with pre-norm
+          residual blocks.
         </p>
-      <p class="writeup-back"><a href="#contents">Back to contents</a></p>
-    </article>
+        <ul class="bullets">
+          <li>Sinusoidal positional encoding and scaled token embeddings.</li>
+          <li>Multi-head attention composed from scaled dot-product attention.</li>
+          <li>Pre-norm residual blocks with a position-wise feed-forward network.</li>
+          <li>Encoder and decoder stacks with padding and causal masks.</li>
+        </ul>
+      </div>
+    </details>
   </section>
 
   <section>
     <h2>Before interpretability: physics and photonics</h2>
 
-    <article id="thz" class="writeup">
-      <header class="writeup-head">
+    <details id="thz" class="writeup">
+      <summary class="writeup-head">
         <h3>THz Spectroscopy Setup</h3>
-        <p class="meta">Research assistant work in optics, Python, LabVIEW, HFSS and machining</p>
-      </header>
-        <h4>Project Overview</h4>
+        <p class="meta">Optics, Python, LabVIEW, HFSS and machining</p>
+      </summary>
+      <div class="writeup-body">
         <p>
-          Designed and implemented a high-stability terahertz spectroscopy system for 2D materials
-          characterization, working collaboratively with a postdoctoral mentor. The project involved
-          end-to-end development from optical design and component procurement to measurement automation
-          and sample alignment. This work led to an oral presentation at the APS March Meeting.
+          With a postdoctoral mentor, I designed and built a high-stability terahertz spectroscopy system for
+          characterizing 2D materials, from optical design and procurement to automated measurement. The work led
+          to an oral presentation at the APS March Meeting.
         </p>
         <ul class="bullets">
-          <li>Designed and aligned a high-stability optical setup requiring precise component
-            positioning and thermal management.</li>
-          <li>Developed measurement scripts and interfaces to automate laboratory equipment control and
-            data acquisition.</li>
-          <li>Created comprehensive Bill of Materials (BOM) with Thorlabs and managed procurement of
-            specialized optical components.</li>
+          <li>Optical layout designed to resist vibration and thermal drift over long acquisitions.</li>
+          <li>Python automation of translation stages, lock-in amplifiers and data acquisition.</li>
+          <li>Bill of materials and procurement of specialized optical components.</li>
         </ul>
-        <h4>Technical Implementation</h4>
-        <p>
-          This project involved building a complete terahertz spectroscopy system from the ground up
-          to enable precise characterization of 2D materials. Working as part of a research team with
-          a postdoctoral mentor, I took responsibility for the optical design, system integration, and
-          automation of the measurement workflow.
-        </p>
-        <p>
-          The setup required careful consideration of stability, as THz measurements are sensitive to
-          environmental vibrations and thermal fluctuations. I designed the optical layout to minimize
-          path length variations and implemented mechanical isolation strategies to maintain measurement
-          consistency over extended acquisition periods.
-        </p>
-        <p>
-          To automate the measurement process, I developed Python scripts that interfaced with laboratory
-          equipment including translation stages, lock-in amplifiers, and data acquisition systems. These
-          scripts enabled automated scanning protocols, real-time data visualization, and systematic data
-          organization.
-        </p>
         <figure>
           <img src="../assets/labalign.jpg" alt="THz spectroscopy optical setup, alignment with green laser depicted here" loading="lazy">
         </figure>
         <figure>
           <img src="../assets/probe.jpg" alt="THz cryogenic probe" loading="lazy">
         </figure>
-      <p class="writeup-back"><a href="#contents">Back to contents</a></p>
-    </article>
+      </div>
+    </details>
 
-    <article id="microring" class="writeup">
-      <header class="writeup-head">
+    <details id="microring" class="writeup">
+      <summary class="writeup-head">
         <h3>Microring Q-factor Optimization</h3>
         <p class="meta">PyMEEP and SKOpt</p>
-        <div class="writeup-links">
-          <a href="https://github.com/JaredE-D/photsims">GitHub</a>
-        </div>
-      </header>
-        <h4>Project Overview</h4>
+      </summary>
+      <div class="writeup-body">
+        <p class="writeup-links"><a href="https://github.com/JaredE-D/photsims">GitHub</a></p>
         <p>
-          Optimized microring resonator designs for 1550 nm operation using finite-difference
-          time-domain (FDTD) simulations. Implemented parameter sweeps and Bayesian optimization to efficiently explore
-          the design space and maximize Q-factor while meeting fabrication constraints. Achieved simulated Q values above \(10^5\).
-        </p>
-        <ul class="bullets">
-          <li>Characterized microresonator transmission spectra, FSR, and Q-factor.</li>
-          <li>Implemented Bayesian optimization algorithms to systematically explore design parameters and
-            identify optimal configurations.</li>
-          <li>Developed automated plotting and visualization tools to analyze optimization results and
-            Q-factor trends.</li>
-        </ul>
-        <h4>Methodology</h4>
-        <p>
-          This project focused on optimizing microring resonator designs for operation at 1550 nm, a
-          critical wavelength for telecommunications and photonic applications. The goal was to maximize
-          the quality factor (Q-factor) of the resonator, and obtain a specific FSR for the \(TE_{0}\) mode, which directly impacts device performance in
-          applications such as optical filters, modulators, and sensors.
-        </p>
-        <p>
-          First, a parameter sweep was implemented to display the relationship between ring gap and ring size, shown in the heatmap image.
-          Then Bayesian optimization was implemented to guide the search through a parameter space to optimize an objective function that weighted resonance near 1550 nm, Q-factor, and coupling.
-          Bayesian optimization allowed for an efficient use of difficult simulations, which were run on a laptop, to characterize the best possible outcomes in the parameter space.
+          Optimized microring resonators for 1550 nm with FDTD simulations: a sweep of ring gap and radius, then
+          Bayesian optimization of an objective weighting resonance near 1550 nm, Q-factor and coupling, with a
+          target FSR for the \(TE_{0}\) mode. Reached simulated Q above \(10^5\).
         </p>
         <figure>
           <img src="../assets/field_Hz_R5.4_gap0.2853_res30.gif" alt="Animation of a pulse entering a microring resonator and circulating around the ring" loading="lazy">
-          <figcaption>An example simulation. A Gaussian pulse enters the ring and loops around. The Q-factor in this simulation would
-            allow the light to circle the ring hundreds of times before its stored energy drops to \(1/e\).
-          </figcaption>
+          <figcaption>A Gaussian pulse enters the ring and circulates hundreds of times before its stored energy
+            drops to \(1/e\).</figcaption>
         </figure>
         <figure>
           <img src="../assets/sweep_Q_converged_1550_1heatmap.png" alt="Heatmap of loaded Q on a log scale versus ring radius and coupling gap, with Q rising at larger gaps" loading="lazy">
-          <figcaption>
-            This plot displays a heatmap of the parameter space explored during initial simulations. They show a clear trend that Q-factor increases as we increase the gap, as expected, and a less clear increase when increasing the radius, matching the theory behind microresonators.
-          </figcaption>
+          <figcaption>The sweep: Q rises with coupling gap and, less clearly, with radius, as theory predicts.</figcaption>
         </figure>
         <figure>
           <img src="../assets/transmission_windowed_zoomed.png" alt="Normalized transmission versus wavelength near 1550 nm, original and Hamming-windowed, showing resonance dips" loading="lazy">
-          <figcaption>
-            This is a zoomed-in plot around 1550 nm, displaying the transmission drop as a function of wavelength. Hamming-window postprocessing was applied because the simulation was limited in time, resulting in simulation artifacts at high resonances.
-          </figcaption>
+          <figcaption>Transmission near 1550 nm, Hamming-windowed to suppress artifacts from the time-limited
+            simulation.</figcaption>
         </figure>
-      <p class="writeup-back"><a href="#contents">Back to contents</a></p>
-    </article>
+      </div>
+    </details>
 
-    <article id="mmi" class="writeup">
-      <header class="writeup-head">
+    <details id="mmi" class="writeup">
+      <summary class="writeup-head">
         <h3>MMI Inverse Design</h3>
         <p class="meta">Topology optimization and inverse design</p>
-        <div class="writeup-links">
-          <a href="https://github.com/JaredE-D/inversedesign">GitHub</a>
-        </div>
-      </header>
-        <h4>Project Overview</h4>
+      </summary>
+      <div class="writeup-body">
+        <p class="writeup-links"><a href="https://github.com/JaredE-D/inversedesign">GitHub</a></p>
         <p>
-          This project uses topology optimization with adjoint FDTD simulations to inverse-design multi-mode interferometers
-          (MMIs) for custom power splitting. The devices are optimized in a compact \(\sim 2.5\,\mu\mathrm{m}\) design region
-          with fabrication-aware constraints.
-        </p>
-        <ul class="bullets">
-          <li>Used PyMeep adjoint solvers to compute gradients over thousands of design pixels efficiently.</li>
-          <li>Ran MPI-parallelized FDTD simulations to reduce optimization turnaround time.</li>
-          <li>Designed and validated both 90:10 and 60:40 splitter targets using the same optimization workflow.</li>
-        </ul>
-        <h4>Technical Implementation</h4>
-        <p>
-          In each iteration, a forward FDTD simulation evaluates field propagation and an adjoint simulation provides the gradient of
-          the objective function with respect to the permittivity distribution. These gradients are then passed to NLOpt (Method of
-          Moving Asymptotes) to update the geometry while projection/filter steps enforce minimum feature sizes.
-        </p>
-        <p>
-          The resulting devices show strong agreement between target and simulated spectral behavior around 1550 nm, with high total
-          transmission and stable split ratios across a useful wavelength band.
+          Inverse-designed multi-mode interferometers for custom power splitting, by topology optimization of a
+          \(\sim 2.5\,\mu\mathrm{m}\) design region. Each iteration runs a forward and an adjoint FDTD simulation
+          (PyMeep, MPI-parallel) to get the gradient over thousands of design pixels; NLOpt's MMA then updates the
+          geometry, while filter and projection steps enforce minimum feature sizes. The 90:10 and 60:40 splitters
+          hold their target ratios with high total transmission near 1550 nm.
         </p>
         <figure>
-          <img src="../assets/FigM(opt9).png" alt="Figure of Merit by number of sims." loading="lazy">
-          <figcaption>
-            Objective value versus simulation count during optimization. Step-like changes occur when projection parameters are
-            increased to enforce manufacturable feature sizes.
-          </figcaption>
+          <img src="../assets/FigM(opt9).png" alt="Figure of merit versus number of simulations during optimization" loading="lazy">
+          <figcaption>Objective versus simulation count. The steps are where projection tightens to enforce
+            manufacturable features.</figcaption>
         </figure>
         <figure>
           <img src="../assets/90_10.png" alt="90-10 beamsplitter geometry" loading="lazy">
-          <figcaption>Topology-optimized MMI geometry for the 90:10 splitting target.</figcaption>
+          <figcaption>The 90:10 splitter.</figcaption>
         </figure>
         <figure>
           <img src="../assets/optresult(11)_spectra.png" alt="90-10 MMI splitter spectra near 1550 nm" loading="lazy">
-          <figcaption>
-            Spectral response for the <strong>same 90:10 device</strong> shown above. Near 1550 nm, the transmission stays close
-            to the 90:10 objective with high total throughput.
-          </figcaption>
+          <figcaption>Its spectra near 1550 nm.</figcaption>
         </figure>
         <figure>
           <img src="../assets/60_40.png" alt="60-40 beamsplitter geometry" loading="lazy">
-          <figcaption>Topology-optimized MMI geometry for the 60:40 splitting target.</figcaption>
+          <figcaption>The 60:40 splitter.</figcaption>
         </figure>
         <figure>
           <img src="../assets/optresult(6)_spectra.png" alt="60-40 MMI splitter spectra near 1550 nm" loading="lazy">
-          <figcaption>Spectral response for the <strong>same 60:40 device</strong> shown above.</figcaption>
+          <figcaption>Its spectra near 1550 nm.</figcaption>
         </figure>
-      <p class="writeup-back"><a href="#contents">Back to contents</a></p>
-    </article>
+      </div>
+    </details>
   </section>
 </main>
 
 <footer class="site-footer">© <span id="year"></span> Jared Eng-Denbaars</footer>
 
-<script src="../assets/main.js?v=7" defer></script>
+<script src="../assets/main.js?v=10" defer></script>
 </body>
 </html>

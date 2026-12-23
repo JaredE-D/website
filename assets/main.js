@@ -1,11 +1,14 @@
-// Footer year; the landing page's entry (map or overview); and the map: a
-// residual stream drawn as dots, with each area of work a tree growing off it
-// and each project a leaf. Cards open in CSS (:hover / :focus-within).
+// Footer year; opening a linked write-up; the landing page's entry (map or
+// overview); and the map: a residual stream drawn as dots, with each area of
+// work a tree growing off it and each project a leaf. Cards open in CSS (:hover / :focus-within).
 document.addEventListener('DOMContentLoaded', function () {
   const yearSpan = document.getElementById('year');
   if (yearSpan) {
     yearSpan.textContent = new Date().getFullYear();
   }
+
+  openLinkedWriteup();
+  window.addEventListener('hashchange', openLinkedWriteup);
 
   const map = document.getElementById('map');
   if (!map) return;
@@ -15,6 +18,15 @@ document.addEventListener('DOMContentLoaded', function () {
   const entryOpen = setUpEntry(streamMap.reveal);
   if (!entryOpen) streamMap.reveal();
 });
+
+// Write-ups start collapsed. A link to one (from the map or the overview) names
+// it in the URL hash, so open it. The browser already scrolls to the target, and
+// opening only adds content below its title, so no scrolling is needed here.
+function openLinkedWriteup() {
+  const id = window.location.hash.slice(1);
+  const writeup = id && document.getElementById(id);
+  if (writeup && writeup.matches('details.writeup')) writeup.open = true;
+}
 
 // The inline script in index.html has already decided whether to show the entry
 // (.entry-open, once per visit). Either choice is remembered, so coming Back from

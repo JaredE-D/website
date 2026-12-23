@@ -9,16 +9,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=7" />
+<link rel="stylesheet" href="assets/styles.css?v=10" />
 <!-- .js lets the CSS switch to the drawn stream only when the script that draws it will run.
      .entry-open offers the map-or-overview choice once per visit; it is set here, before
-     first paint, so the map never flashes up first. -->
+     first paint, so the map never flashes up first. The name in the header links to
+     index.html?start, which forgets the choice and offers it again. -->
 <script>
 document.documentElement.classList.add('js');
-try { if (!sessionStorage.getItem('entryChosen')) document.documentElement.classList.add('entry-open'); } catch (e) {}
+try {
+  if (new URLSearchParams(location.search).has('start')) {
+    sessionStorage.removeItem('entryChosen');
+    history.replaceState(null, '', location.pathname);
+  }
+  if (!sessionStorage.getItem('entryChosen')) document.documentElement.classList.add('entry-open');
+} catch (e) {}
 </script>
-<script src="assets/theme.js?v=7"></script>
-<script src="assets/contact.js?v=7" defer></script>
+<script src="assets/theme.js?v=10"></script>
+<script src="assets/contact.js?v=10" defer></script>
 </head>
 <body class="landing">
 <!-- The entry: two halves, each one way in. Pointing well into a half (outside the
@@ -28,16 +35,21 @@ try { if (!sessionStorage.getItem('entryChosen')) document.documentElement.class
 <div class="entry" id="entry" role="dialog" aria-modal="true" aria-label="Choose a way in" tabindex="-1">
   <button class="entry-half entry-half--map" type="button" id="exploreMap">
     <span class="entry-body">
-      <span class="entry-glimpse" aria-hidden="true"><canvas class="stream-dots" id="entryGlimpse"></canvas></span>
       <span class="entry-choice">
         <span class="entry-title"><span>Explore the map</span></span>
         <span class="entry-note">Every project as a branch off a residual stream, physics to interpretability.</span>
       </span>
+      <span class="entry-glimpse" aria-hidden="true"><canvas class="stream-dots" id="entryGlimpse"></canvas></span>
     </span>
+    <span class="entry-or" aria-hidden="true">or</span>
   </button>
 
   <a class="entry-half entry-half--overview" href="pages/overview.html" id="chooseOverview">
     <span class="entry-body">
+      <span class="entry-choice">
+        <span class="entry-title"><span>10-second overview</span></span>
+        <span class="entry-note">Current position, interests, one line per project and contact.</span>
+      </span>
       <!-- Copied from pages/overview.html; keep the two in step. -->
       <span class="entry-glimpse" aria-hidden="true">
         <span class="glimpse-overview">
@@ -68,17 +80,13 @@ try { if (!sessionStorage.getItem('entryChosen')) document.documentElement.class
           </span>
         </span>
       </span>
-      <span class="entry-choice">
-        <span class="entry-title"><span>10-second overview</span></span>
-        <span class="entry-note">Current position, interests, one line per project and contact.</span>
-      </span>
     </span>
   </a>
 </div>
 
 <header class="site-header">
   <div class="identity">
-    <a class="brand" href="index.html">Jared Eng-Denbaars</a>
+    <a class="brand" href="index.html?start" title="Back to the start">Jared Eng-Denbaars</a>
     <p class="pitch">Interpretability research: reading what language models do from their internals.</p>
   </div>
   <nav class="site-nav">
@@ -199,6 +207,6 @@ try { if (!sessionStorage.getItem('entryChosen')) document.documentElement.class
 
 <footer class="site-footer">© <span id="year"></span> Jared Eng-Denbaars</footer>
 
-<script src="assets/main.js?v=7" defer></script>
+<script src="assets/main.js?v=10" defer></script>
 </body>
 </html>
